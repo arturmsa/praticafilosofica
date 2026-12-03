@@ -607,7 +607,21 @@ const GUIA=()=>T('Guia das relações',[
    ['fi','gr','origina-se na'],['fi','ra','fundamenta-se na'],['so','pl','influenciou'],
    ['et','fi','faz parte da'],['cg','vi','é exemplo de'],
    ['et','vi','estuda a'],['so','fi','pratica a']]);
+const DISS=()=>{const m=T('Mapas conceituais digitais podem ser exercício espiritual?',[
+  ['ex','Exercício espiritual','tema',0,0],
+  ['fm','Filosofia no ensino médio','conceito',-780,-300],['ci','Conceitos isolados da vida do estudante','conceito',-780,-90],
+  ['pr','Prática que se repita e deixe rastro escrito','conceito',-400,-90],
+  ['ph','Pierre Hadot','filosofo',380,-300],['mv','Filosofia como modo de vida','conceito',380,-110],
+  ['qm','Quatro movimentos: atenção, meditação, diálogo, autoexame','conceito',-360,240],
+  ['tr','Repetição, retorno a si e perspectiva do Todo','conceito',300,250],
+  ['mc','Mapas conceituais digitais','conceito',800,90],['de','Desempenho (só cumpre a tarefa)','conceito',800,300]],
+  [['fm','ci','muitas vezes produz'],['ci','pr','pede'],['pr','ex','lembra o'],
+   ['ph','mv','entende a filosofia como'],['mv','ex','se pratica por meio de'],
+   ['ex','qm','se desdobra em'],['ex','tr','tem como traços'],
+   ['mc','de','podem ser só'],['mc','ex','podem se tornar, sob certas condições,']]);
+  const l=m.links[m.links.length-1];l.fam='causa';return m};
 const TPL=[
+ {name:'Mapas conceituais e exercício espiritual',desc:'Mapa da apresentação da dissertação',make:DISS},
  {name:'Guia das relações',desc:'Um exemplo de cada tipo de seta, com movimento',make:GUIA},
  {name:'Mudança e permanência',desc:'Heráclito, Parmênides e Platão',make:HPP},
  {name:'Estética em Platão',desc:'Abra este primeiro',make:PLATAO,join:true},
@@ -1191,7 +1205,8 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.
   st={title:o.title||'Mapa',nodes:o.nodes,links:o.links||[],custom:o.custom||[],sources:o.sources||[],view:o.view||'tipo'};calmo=!!o.calmo;if(STYLES[o.linkStyle])linkStyle=o.linkStyle;
   if(typeof o.filesOpen==='boolean'&&!mq.matches)wantFiles=o.filesOpen;if(typeof o.curColor==='string'&&(o.curColor===''||COLORS[o.curColor]))curColor=o.curColor;if(typeof o.movimento==='boolean')movimento=o.movimento;try{if(!localStorage.getItem('agora-mov-v2')){movimento=true;localStorage.setItem('agora-mov-v2','1')}}catch(_){}if(typeof o.relOpen==='boolean')relOpen=o.relOpen;if(typeof o.toolsOpen==='boolean')toolsOpen=o.toolsOpen}}catch(_){}
 let fresh=!st.nodes.length;try{if(!localStorage.getItem('agora-ex-edu')){if(st.title==='Aluno 1 · Conhecimento científico'&&!st.sources.length)fresh=true;localStorage.setItem('agora-ex-edu','1')}}catch(_){}
-if(fresh){const m=EDU();st={...st,title:m.title,nodes:m.nodes,links:m.links,sources:[],view:'tipo'}}
+try{if(!localStorage.getItem('agora-ex-diss')){if(st.title==='Educação de qualidade'&&!st.sources.length)fresh=true;localStorage.setItem('agora-ex-diss','1')}}catch(_){}
+if(fresh){const m=DISS();st={...st,title:m.title,nodes:m.nodes,links:m.links,sources:[],view:'tipo'}}
 try{if(!localStorage.getItem(LIBKEY)){const a=ALUNO1(),b=ALUNO2(),now=Date.now();
   localStorage.setItem(LIBKEY,JSON.stringify([{id:uid(),name:'Aluno 1 (exemplo)',saved:now,data:{...a,title:'Aluno 1'}},{id:uid(),name:'Aluno 2 (exemplo)',saved:now,data:{...b,title:'Aluno 2'}}]))}}catch(_){}
 $('title').value=st.title;
@@ -1199,7 +1214,7 @@ if(!toolsOpen&&!mq.matches){$('tools').hidden=true;$('toolsTab').hidden=false;$(
 if(wantFiles){filesOpen=true;$('files').hidden=false;$('filesTab').hidden=true;$('stage').classList.add('fopen')}
 try{if(!localStorage.getItem(KEY+'-dica'))$('hint').hidden=false}catch(_){$('hint').hidden=false}
 $('hintOk').onclick=()=>{$('hint').hidden=true;try{localStorage.setItem(KEY+'-dica','1')}catch(_){}};
-render();if(fresh){const to=computeLayout();st.nodes.forEach((n,i)=>{n.x=to[i].x;n.y=to[i].y});render();save()}
+render();if(fresh)save();
 renderLegend();renderFiles();requestAnimationFrame(fitStart);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{render();fitStart()});
 })();
