@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 Eixos da Filosofia</title>
+<meta name="description" content="Responda a afirmações e descubra onde você está em 12 eixos da filosofia, e com quais pensadores e escolas você mais combina.">
+<script>try{ if(localStorage.getItem("tema")==="escuro") document.documentElement.dataset.tema="escuro"; }catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --fundo:#faf8f5; --fundo2:#f0ece6; --cartao:#ffffff; --tinta:#121212; --apagado:#5d5751;
+  --borda:#e2ddd5; --destaque:#c1272d; --destaque-suave:#f7e2e2;
+  --a-mundo:#6b4fc4; --a-conhec:#335fc0; --a-vida:#2a7d5f; --a-socied:#b0651f;
+  --r1:#1f7a4d; --r2:#58a874; --r3:#9a948c; --r4:#d97a5f; --r5:#c1272d; --sobre-forte:#ffffff;
+  color-scheme:light;
+}
+:root[data-tema="escuro"]{
+  --fundo:#111111; --fundo2:#1b1b1b; --cartao:#171717; --tinta:#f3f0eb; --apagado:#aaa39b;
+  --borda:#2f2c29; --destaque:#e8484e; --destaque-suave:#3b1a1c;
+  --a-mundo:#a58cf0; --a-conhec:#7aa2f0; --a-vida:#5cc79c; --a-socied:#e7a35c;
+  --r1:#4cc88a; --r2:#8fd3a7; --r3:#8a847d; --r4:#f0a184; --r5:#e8484e; --sobre-forte:#111111;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--fundo);color:var(--tinta);line-height:1.55;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+.serif{font-family:"Fraunces",Georgia,serif}
+
+.topo{display:flex;align-items:center;gap:12px;padding:16px 0}
+.voltar{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--apagado)}
+.voltar:hover{color:var(--destaque)}
+.marca{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:1.1rem;text-decoration:none}
+.marca i{color:var(--destaque)}
+.espaco{flex:1}
+.pilula{font-size:.85rem;font-weight:600;cursor:pointer;padding:8px 14px;border-radius:999px;border:1.5px solid var(--borda);background:var(--cartao);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:border-color .2s,color .2s,filter .2s;white-space:nowrap}
+.pilula:hover{border-color:var(--destaque);color:var(--destaque)}
+.pilula.cheia{background:var(--destaque);border-color:var(--destaque);color:#fff}
+.pilula.cheia:hover{color:#fff;filter:brightness(1.1)}
+.pilula.grande{font-size:1rem;padding:13px 22px}
+.selo{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--destaque)}
+
+/* ---------- abertura ---------- */
+.abertura{padding:38px 0 30px;text-align:center}
+.abertura h1{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(2.6rem,8vw,4.4rem);line-height:1;letter-spacing:-.03em;margin:12px 0 14px}
+.abertura h1 em{color:var(--destaque)}
+.abertura .sub{max-width:620px;margin:0 auto;color:var(--apagado);font-size:1.08rem}
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:28px auto 10px}
+.modo{cursor:pointer;text-align:left;background:var(--cartao);border:1.5px solid var(--tinta);border-radius:4px;padding:18px 20px;transition:transform .2s,box-shadow .2s}
+.modo:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--destaque)}
+.modo b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:600}
+.modo span{display:block;color:var(--apagado);font-size:.9rem;margin-top:2px}
+.modo.principal{background:var(--destaque);border-color:var(--destaque);color:#fff}
+.modo.principal span{color:#fff;opacity:.85}
+.continuar{margin:6px auto 0;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--apagado)}
+.aviso-leve{max-width:640px;margin:22px auto 0;font-size:.85rem;color:var(--apagado);background:var(--fundo2);border-left:3px solid var(--destaque);padding:10px 14px;border-radius:4px;text-align:left}
+
+.secao{padding:34px 0 8px}
+.titulo-secao{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:16px}
+.titulo-secao h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.65rem;letter-spacing:-.01em}
+.titulo-secao span{color:var(--apagado);font-size:.92rem}
+.areas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.area-caixa{--c:var(--a-mundo);background:var(--cartao);border:1px solid var(--borda);border-top:4px solid var(--c);border-radius:4px;padding:16px 18px}
+.area-caixa h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.25rem}
+.area-caixa > p{color:var(--apagado);font-size:.86rem;margin-bottom:10px}
+.eixo-mini{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--borda);font-size:.88rem}
+.eixo-mini .nome{grid-column:1/-1;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.eixo-mini .e{text-align:right}
+.eixo-mini .x{color:var(--apagado);font-size:.8rem}
+.eixo-mini small{grid-column:1/-1;color:var(--apagado);font-size:.8rem;margin-top:-2px}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.como div{background:var(--fundo2);border-radius:4px;padding:16px}
+.como b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.05rem;margin-bottom:4px}
+.como p{font-size:.88rem;color:var(--apagado)}
+
+/* ---------- questionário ---------- */
+.teste{max-width:760px;margin:0 auto;padding:22px 0 60px}
+.progresso{display:flex;align-items:center;gap:12px;font-size:.85rem;color:var(--apagado);margin-bottom:8px}
+.progresso b{color:var(--tinta)}
+.barra-prog{height:6px;background:var(--fundo2);border-radius:999px;overflow:hidden;border:1px solid var(--borda);margin-bottom:34px}
+.barra-prog i{display:block;height:100%;width:0;background:var(--destaque);border-radius:999px;transition:width .3s}
+.afirmacao{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(1.5rem,4.2vw,2.3rem);line-height:1.2;letter-spacing:-.01em;min-height:3.6em;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;margin-bottom:28px}
+.afirmacao.entra{animation:entra .28s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.respostas{display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto}
+.resp{--rc:var(--r3);cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-size:1rem;font-weight:600;padding:13px 16px;border-radius:4px;border:2px solid var(--rc);background:var(--cartao);transition:background .15s,color .15s,transform .15s}
+.resp:focus-visible{background:var(--rc);color:#fff;outline:none}
+@media (hover:hover){.resp:hover{background:var(--rc);color:#fff;transform:translateX(3px)}.resp:hover .bola{background:#fff}}
+.resp.marcada{background:var(--rc);color:#fff}
+.resp kbd{font:600 .72rem "Inter",system-ui,sans-serif;border:1px solid currentColor;border-radius:4px;padding:1px 6px;opacity:.55;margin-left:auto}
+.resp .bola{width:14px;height:14px;border-radius:50%;background:var(--rc);flex-shrink:0;border:2px solid var(--cartao);box-shadow:0 0 0 1.5px var(--rc)}
+.resp.marcada .bola,.resp:focus-visible .bola{background:#fff}
+.nav-teste{display:flex;justify-content:space-between;gap:10px;max-width:520px;margin:20px auto 0}
+.dica{text-align:center;font-size:.8rem;color:var(--apagado);margin-top:18px}
+
+/* ---------- resultado ---------- */
+.res-topo{padding:30px 0 10px;text-align:center}
+.res-topo .compartilhado{display:inline-block;font-size:.85rem;background:var(--fundo2);border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.res-topo h1{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(2.3rem,7vw,3.8rem);line-height:1.02;letter-spacing:-.03em;margin:10px 0 10px}
+.res-topo h1 em{color:var(--destaque)}
+.res-topo .frase{max-width:640px;margin:0 auto;color:var(--apagado);font-size:1.05rem}
+.res-topo .frase b{color:var(--tinta)}
+.acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 6px}
+
+.grupo{--c:var(--a-mundo);margin-top:30px}
+.grupo-titulo{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--c);padding-bottom:6px;margin-bottom:12px}
+.grupo-titulo h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.5rem;color:var(--c)}
+.grupo-titulo span{color:var(--apagado);font-size:.9rem}
+.eixo-res{background:var(--cartao);border:1px solid var(--borda);border-radius:4px;padding:14px 16px;margin-bottom:10px}
+.eixo-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.eixo-cab b{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.eixo-cab .rotulo{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.08rem}
+.barra-eixo{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:10px}
+.polo{font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:6px;min-width:120px}
+.polo.d{justify-content:flex-end;text-align:right}
+.polo .ic{font-size:1.2rem}
+.trilho{position:relative;height:30px;border-radius:4px;overflow:visible;display:flex;border:1px solid var(--tinta)}
+.trilho .lado{display:flex;align-items:center;font-size:.8rem;font-weight:700;overflow:hidden;white-space:nowrap;transition:width .6s ease}
+.trilho .lado{background:color-mix(in srgb,var(--c) 18%,var(--cartao));color:var(--tinta)}
+.trilho .lado.forte{background:var(--c);color:var(--sobre-forte)}
+.trilho .lado.e{justify-content:flex-start;padding-left:8px;border-radius:3px 0 0 3px}
+.trilho .lado.d{justify-content:flex-end;padding-right:8px;border-radius:0 3px 3px 0}
+.trilho .meio{position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--apagado);opacity:.5}
+.colega-linha{grid-column:2;display:flex;flex-direction:column;gap:3px}
+.colega-barra{display:flex;height:8px;border-radius:999px;overflow:hidden;border:1px solid var(--borda)}
+.colega-barra i{display:block;height:100%;background:color-mix(in srgb,var(--c) 22%,var(--cartao))}
+.colega-barra i.forte{background:var(--tinta)}
+.colega-linha small{font-size:.74rem;color:var(--apagado)}
+.colega-linha small b{color:var(--tinta)}
+.eixo-txt{font-size:.9rem;color:var(--apagado);margin-top:10px}
+.eixo-txt .quem{display:block;font-size:.8rem;margin-top:4px}
+.eixo-txt .quem b{color:var(--tinta);font-weight:600}
+
+.afins{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:10px}
+.lista-afins{display:flex;flex-direction:column;gap:10px}
+.afim{display:grid;grid-template-columns:44px 1fr auto;gap:4px 12px;align-items:center;background:var(--cartao);border:1px solid var(--borda);border-radius:4px;padding:12px 14px}
+.afim .ini{grid-row:1/3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:1.05rem;background:var(--destaque-suave);color:var(--destaque)}
+.afim .nome{grid-column:2;grid-row:1;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.12rem;line-height:1.2}
+.afim .nome small{display:block;font-family:"Inter",system-ui,sans-serif;font-weight:400;font-size:.76rem;color:var(--apagado)}
+.afim .pct{grid-column:3;grid-row:1/3;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:1.35rem;color:var(--destaque)}
+.afim .ideia{grid-column:2;grid-row:2;font-size:.86rem;color:var(--apagado)}
+.afim.primeiro{border:1.5px solid var(--tinta);box-shadow:6px 6px 0 var(--destaque)}
+.afim.longe .ini{background:var(--fundo2);color:var(--apagado)}
+.afim.longe .pct{color:var(--apagado)}
+.rotulo-lista{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--apagado);margin:6px 0 -2px}
+
+.comparar{background:var(--fundo2);border-radius:4px;padding:18px;margin-top:30px}
+.comparar h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.25rem}
+.comparar p{font-size:.9rem;color:var(--apagado);margin:4px 0 12px}
+.linha-comparar{display:flex;gap:8px;flex-wrap:wrap}
+.linha-comparar input{flex:1;min-width:220px;font:inherit;font-size:.92rem;padding:10px 12px;border:1.5px solid var(--borda);border-radius:4px;background:var(--cartao);color:var(--tinta)}
+.linha-comparar input:focus{outline:none;border-color:var(--destaque)}
+.resultado-comparar{margin-top:12px;font-size:.95rem}
+.resultado-comparar b{font-family:"Fraunces",Georgia,serif;font-size:1.3rem;color:var(--destaque)}
+.erro{color:var(--destaque);font-size:.86rem;margin-top:6px}
+
+details.revisar{margin-top:26px;background:var(--cartao);border:1px solid var(--borda);border-radius:4px}
+details.revisar summary{cursor:pointer;padding:14px 16px;font-weight:600}
+details.revisar ol{padding:0 16px 16px 36px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+details.revisar li span{display:inline-block;font-size:.74rem;font-weight:700;padding:1px 8px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:1px}
+.notas{margin-top:22px;font-size:.84rem;color:var(--apagado)}
+.notas p+p{margin-top:6px}
+
+footer{margin-top:44px;border-top:1px solid var(--borda);padding:20px 0 34px;font-size:.82rem;color:var(--apagado);text-align:center}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--tinta);color:var(--fundo);padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:500;transition:opacity .25s,transform .25s;z-index:100;pointer-events:none}
+.toast.visivel{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:760px){
+  .modos,.areas,.como,.afins{grid-template-columns:1fr}
+  .barra-eixo{grid-template-columns:1fr 1fr;gap:6px 10px}
+  .barra-eixo .trilho{grid-column:1/-1;grid-row:2}
+  .polo{min-width:0}
+  .afirmacao{min-height:5.2em}
+  .resp kbd{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.topo .pilula,.acoes,.comparar,footer,.toast{display:none!important}.eixo-res{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo">
+    <a class="voltar" href="../../">← Prática Filosófica</a>
+    <span class="espaco"></span>
+    <button type="button" class="pilula" id="tema" aria-label="Mudar tema">🌙</button>
+  </div>
+</div>
+
+<!-- ===================== ABERTURA ===================== -->
+<main id="tela-inicio" class="wrap">
+  <header class="abertura">
+    <span class="selo">Teste filosófico</span>
+    <h1>12 Eixos da <em>Filosofia</em></h1>
+    <p class="sub">Responda a afirmações sobre a realidade, o conhecimento, a vida e a sociedade. No fim, veja onde você está em cada eixo e com quais pensadores e escolas você mais combina.</p>
+    <div class="modos">
+      <button type="button" class="modo principal" data-modo="completo"><b>Versão completa</b><span>60 afirmações · cerca de 12 minutos</span></button>
+      <button type="button" class="modo" data-modo="rapido"><b>Versão rápida</b><span>24 afirmações · cerca de 5 minutos</span></button>
+    </div>
+    <div class="continuar" id="continuar" hidden>
+      <span id="continuar-txt"></span>
+      <button type="button" class="pilula cheia" id="btn-continuar">Continuar de onde parei</button>
+      <button type="button" class="pilula" id="btn-descartar">Começar do zero</button>
+    </div>
+    <div class="continuar" id="ultimo" hidden>
+      <button type="button" class="pilula" id="btn-ultimo">Ver meu último resultado</button>
+    </div>
+    <p class="aviso-leve">Não existe resposta certa nem errada. O teste não diz quem você é: ele mostra tendências para começar uma boa conversa sobre filosofia.</p>
+  </header>
+
+  <section class="secao" aria-labelledby="t-eixos">
+    <div class="titulo-secao"><h2 id="t-eixos">Os 12 eixos</h2><span>quatro grandes perguntas da filosofia, cada uma com três eixos</span></div>
+    <div class="areas" id="areas"></div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-como">
+    <div class="titulo-secao"><h2 id="t-como">Como funciona</h2></div>
+    <div class="como">
+      <div><b>1. Responda</b><p>Para cada afirmação, diga se concorda ou discorda e com que força. Se não souber, marque "Não sei".</p></div>
+      <div><b>2. Veja seus eixos</b><p>Cada resposta puxa você para um dos lados de um eixo. O resultado mostra a porcentagem de cada lado.</p></div>
+      <div><b>3. Compare</b><p>Descubra os pensadores e as escolas mais parecidos com você e compare o seu resultado com o de um colega.</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== QUESTIONÁRIO ===================== -->
+<main id="tela-teste" class="wrap" hidden>
+  <div class="teste">
+    <div class="progresso"><span>Afirmação <b id="p-num">1</b> de <b id="p-total">60</b></span><span class="espaco"></span><span id="p-modo"></span></div>
+    <div class="barra-prog" aria-hidden="true"><i id="p-barra"></i></div>
+    <p class="afirmacao" id="afirmacao" aria-live="polite"></p>
+    <div class="respostas" id="respostas" role="group" aria-label="Sua resposta"></div>
+    <div class="nav-teste">
+      <button type="button" class="pilula" id="btn-voltar">← Voltar</button>
+      <button type="button" class="pilula" id="btn-pular">Pular →</button>
+    </div>
+    <p class="dica">Dica: no computador, use as teclas 1 a 5 para responder. Seu progresso fica salvo neste navegador.</p>
+  </div>
+</main>
+
+<!-- ===================== RESULTADO ===================== -->
+<main id="tela-resultado" class="wrap" hidden>
+  <header class="res-topo">
+    <span class="compartilhado" id="aviso-compartilhado" hidden>Este é um resultado compartilhado. <a href="./" id="link-fazer">Faça o seu teste</a>.</span>
+    <span class="selo">Seu perfil filosófico</span>
+    <h1 id="res-titulo"></h1>
+    <p class="frase" id="res-frase"></p>
+    <div class="acoes">
+      <button type="button" class="pilula cheia" id="btn-link">🔗 Copiar link do resultado</button>
+      <button type="button" class="pilula" id="btn-imagem">🖼️ Baixar imagem</button>
+      <button type="button" class="pilula" id="btn-imprimir">🖨️ Imprimir</button>
+      <button type="button" class="pilula" id="btn-refazer">↻ Fazer de novo</button>
+    </div>
+  </header>
+
+  <div id="grupos"></div>
+
+  <section class="secao" aria-labelledby="t-afins">
+    <div class="titulo-secao"><h2 id="t-afins">Com quem você mais combina</h2><span>quanto mais perto em todos os eixos, maior a afinidade</span></div>
+    <div class="afins">
+      <div class="lista-afins" id="afins-filosofos"></div>
+      <div class="lista-afins" id="afins-escolas"></div>
+    </div>
+  </section>
+
+  <section class="comparar" aria-labelledby="t-comparar">
+    <h3 id="t-comparar">Comparar com um colega</h3>
+    <p>Cole aqui o link do resultado de outra pessoa. As porcentagens dela aparecem numa barrinha fina embaixo de cada eixo.</p>
+    <div class="linha-comparar">
+      <input id="link-colega" placeholder="Cole o link do resultado do colega" aria-label="Link do resultado do colega">
+      <input id="nome-colega" placeholder="Nome (opcional)" aria-label="Nome do colega" style="flex:0 1 180px;min-width:140px">
+      <button type="button" class="pilula cheia" id="btn-comparar">Comparar</button>
+      <button type="button" class="pilula" id="btn-limpar-comparar" hidden>Tirar comparação</button>
+    </div>
+    <p class="erro" id="erro-comparar" hidden></p>
+    <div class="resultado-comparar" id="resultado-comparar" hidden></div>
+  </section>
+
+  <details class="revisar" id="revisar">
+    <summary>Revisar minhas respostas</summary>
+    <ol id="lista-respostas"></ol>
+  </details>
+
+  <div class="notas">
+    <p><strong>Como é calculado:</strong> cada afirmação está ligada a um eixo. "Concordo totalmente" vale 1 ponto para um dos lados, "Concordo" vale meio ponto, e "Não sei" não conta para nenhum lado. A porcentagem é a média das suas respostas em cada eixo.</p>
+    <p><strong>Sobre os pensadores:</strong> as posições de cada filósofo e escola são aproximações feitas para fins didáticos. Muitos pensadores mudaram de ideia ao longo da vida ou não trataram de todos os eixos. Use o resultado para investigar, não para rotular.</p>
+  </div>
+</main>
+
+<footer class="wrap">12 Eixos da Filosofia · Prática Filosófica · materiais interativos para a sala de aula</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   CONTEÚDO DO TESTE
+   Cada eixo vai de -1 (polo da esquerda) a +1 (polo da direita).
+   Em cada afirmação, d = +1 quando concordar puxa para o polo da direita
+   e d = -1 quando concordar puxa para o polo da esquerda.
+   r: true marca as afirmações que entram na versão rápida.
+   ===================================================================== */
+const AREAS = [
+  { id: "mundo", nome: "Mundo", sub: "Do que a realidade é feita", cor: "var(--a-mundo)" },
+  { id: "conhecimento", nome: "Conhecimento", sub: "Como sabemos o que sabemos", cor: "var(--a-conhec)" },
+  { id: "vida", nome: "Vida", sub: "Como viver e agir bem", cor: "var(--a-vida)" },
+  { id: "sociedade", nome: "Sociedade", sub: "Como conviver e quem manda", cor: "var(--a-socied)" }
+];
+
+const EIXOS = [
+  { id: "real", area: "mundo", nome: "Realidade", esq: "Matéria", dir: "Espírito", icE: "⚛️", icD: "✨",
+    pergunta: "O mundo é feito só de matéria ou existe algo além dela?",
+    txtE: "Para você, tudo o que existe, inclusive a mente, é feito de matéria e pode ser explicado pela natureza.",
+    txtD: "Para você, a realidade não se resume à matéria: a mente, as ideias ou o espírito têm uma existência própria.",
+    nomesE: ["Demócrito", "Epicuro", "Hobbes", "Marx"], nomesD: ["Platão", "Agostinho", "Descartes", "Hegel"] },
+  { id: "sagr", area: "mundo", nome: "Sagrado", esq: "Imanência", dir: "Transcendência", icE: "🌍", icD: "🕊️",
+    pergunta: "Existe algo sagrado além deste mundo?",
+    txtE: "Para você, este mundo basta: a vida e a moral podem ser pensadas sem recorrer a Deus ou ao além.",
+    txtD: "Para você, existe algo sagrado que ultrapassa este mundo e dá fundamento à vida e à moral.",
+    nomesE: ["Epicuro", "Hume", "Nietzsche", "Beauvoir"], nomesD: ["Agostinho", "Tomás de Aquino", "Kierkegaard", "Simone Weil"] },
+  { id: "livr", area: "mundo", nome: "Liberdade", esq: "Determinismo", dir: "Livre-arbítrio", icE: "⚙️", icD: "🕹️",
+    pergunta: "Nossas escolhas são livres ou já estão determinadas?",
+    txtE: "Para você, nossas escolhas são produzidas por causas (natureza, história, criação) que não controlamos.",
+    txtD: "Para você, somos realmente livres para escolher e, por isso, responsáveis pelo que fazemos.",
+    nomesE: ["Espinosa", "Hobbes", "Schopenhauer", "Hume"], nomesD: ["Kant", "Sartre", "Kierkegaard", "Descartes"] },
+
+  { id: "font", area: "conhecimento", nome: "Fonte", esq: "Experiência", dir: "Razão", icE: "👁️", icD: "🧮",
+    pergunta: "O conhecimento nasce dos sentidos ou do pensamento?",
+    txtE: "Para você, conhecemos a partir da experiência: o que vemos, testamos e vivemos.",
+    txtD: "Para você, a razão alcança verdades que nenhuma experiência sozinha ensinaria, como as da matemática.",
+    nomesE: ["Locke", "Hume", "William James", "Bacon"], nomesD: ["Platão", "Descartes", "Espinosa", "Leibniz"] },
+  { id: "cert", area: "conhecimento", nome: "Certeza", esq: "Dúvida", dir: "Convicção", icE: "❓", icD: "❗",
+    pergunta: "Podemos ter certeza de alguma coisa?",
+    txtE: "Para você, duvidar é o melhor caminho: nossas certezas são frágeis e devemos estar prontos para revê-las.",
+    txtD: "Para você, é possível chegar a certezas firmes, e manter posições claras é sinal de bom pensamento.",
+    nomesE: ["Pirro", "Montaigne", "Hume", "Popper"], nomesD: ["Platão", "Tomás de Aquino", "Espinosa", "Hegel"] },
+  { id: "verd", area: "conhecimento", nome: "Verdade", esq: "Relativa", dir: "Universal", icE: "🧩", icD: "🧭",
+    pergunta: "A verdade muda conforme a cultura ou vale para todos?",
+    txtE: "Para você, verdades e valores dependem do ponto de vista, da cultura e da época.",
+    txtD: "Para você, existem verdades e valores que valem para todos, em qualquer lugar e época.",
+    nomesE: ["Protágoras", "Montaigne", "Nietzsche", "William James"], nomesD: ["Platão", "Kant", "Tomás de Aquino", "Simone Weil"] },
+
+  { id: "etic", area: "vida", nome: "Ética", esq: "Consequências", dir: "Deveres", icE: "⚖️", icD: "📜",
+    pergunta: "Uma ação é boa pelo resultado ou pelo princípio?",
+    txtE: "Para você, uma ação é boa quando produz bons resultados para as pessoas envolvidas.",
+    txtD: "Para você, há deveres que devem ser cumpridos mesmo quando quebrá-los traria um resultado melhor.",
+    nomesE: ["Bentham", "Mill", "Maquiavel", "Epicuro"], nomesD: ["Kant", "Simone Weil", "Agostinho", "Rawls"] },
+  { id: "feli", area: "vida", nome: "Felicidade", esq: "Prazer", dir: "Virtude", icE: "🍇", icD: "🏛️",
+    pergunta: "Ser feliz é sentir prazer ou ser uma boa pessoa?",
+    txtE: "Para você, uma vida feliz é aquela com mais prazer e menos dor.",
+    txtD: "Para você, a felicidade vem de viver com virtude e dominar os próprios desejos.",
+    nomesE: ["Epicuro", "Bentham", "Aristipo", "Hobbes"], nomesD: ["Aristóteles", "Sêneca", "Confúcio", "Buda"] },
+  { id: "sent", area: "vida", nome: "Sentido", esq: "Criado", dir: "Dado", icE: "🎨", icD: "🗝️",
+    pergunta: "O sentido da vida já existe ou somos nós que o criamos?",
+    txtE: "Para você, a vida não tem sentido pronto: cada pessoa cria o seu ao escolher e agir.",
+    txtD: "Para você, existe uma natureza ou um propósito que orienta o que devemos ser.",
+    nomesE: ["Sartre", "Beauvoir", "Nietzsche", "Camus"], nomesD: ["Aristóteles", "Tomás de Aquino", "Sêneca", "Confúcio"] },
+
+  { id: "natu", area: "sociedade", nome: "Natureza humana", esq: "Egoísta", dir: "Bondosa", icE: "🐺", icD: "🌱",
+    pergunta: "O ser humano é bom ou egoísta por natureza?",
+    txtE: "Para você, as pessoas tendem a agir pelo próprio interesse, e são as regras que garantem a convivência.",
+    txtD: "Para você, as pessoas nascem boas e cooperativas, e muitas vezes é a sociedade que as corrompe.",
+    nomesE: ["Hobbes", "Maquiavel", "Schopenhauer", "Agostinho"], nomesD: ["Rousseau", "Kropotkin", "Paulo Freire", "Lao-Tsé"] },
+  { id: "cole", area: "sociedade", nome: "Coletivo", esq: "Indivíduo", dir: "Comunidade", icE: "🧍", icD: "👥",
+    pergunta: "O que vem primeiro: a pessoa ou a comunidade?",
+    txtE: "Para você, cada pessoa deve decidir a própria vida, e a sociedade não deve impor um modo de viver.",
+    txtD: "Para você, somos formados pela comunidade, e o bem comum vem antes dos desejos de cada um.",
+    nomesE: ["Locke", "Mill", "Kierkegaard", "Nietzsche"], nomesD: ["Confúcio", "Marx", "Rousseau", "a filosofia Ubuntu"] },
+  { id: "pode", area: "sociedade", nome: "Poder", esq: "Autoridade", dir: "Autonomia", icE: "👑", icD: "🗽",
+    pergunta: "Precisamos de um poder forte ou de mais liberdade?",
+    txtE: "Para você, a ordem depende de autoridade forte, de leis firmes e do respeito às instituições.",
+    txtD: "Para você, o poder deve ficar perto das pessoas, e ninguém deve obedecer a uma ordem injusta.",
+    nomesE: ["Hobbes", "Maquiavel", "Platão", "Burke"], nomesD: ["Kropotkin", "Thoreau", "Paulo Freire", "Mill"] }
+];
+
+const AFIRMACOES = [
+  // Realidade: Matéria (-) x Espírito (+)
+  { e: "real", d: -1, r: true, t: "Tudo o que existe, até os pensamentos, é feito de matéria." },
+  { e: "real", d: 1, r: true, t: "A mente é algo diferente do cérebro e não se reduz a ele." },
+  { e: "real", d: -1, t: "Quando o corpo morre, nada da pessoa continua existindo." },
+  { e: "real", d: 1, t: "Por trás do mundo que vemos existe uma realidade mais verdadeira, feita de ideias ou de espírito." },
+  { e: "real", d: -1, t: "Um dia a ciência vai explicar a consciência como hoje explica a digestão." },
+  // Sagrado: Imanência (-) x Transcendência (+)
+  { e: "sagr", d: 1, r: true, t: "Existe algo sagrado que está além deste mundo." },
+  { e: "sagr", d: -1, r: true, t: "A vida tem valor mesmo que não exista Deus nem vida depois da morte." },
+  { e: "sagr", d: 1, t: "Sem algo divino, a moral perde o seu fundamento." },
+  { e: "sagr", d: -1, t: "As religiões são criações humanas para lidar com o medo e o desconhecido." },
+  { e: "sagr", d: 1, t: "A fé pode revelar verdades que a razão sozinha não alcança." },
+  // Liberdade: Determinismo (-) x Livre-arbítrio (+)
+  { e: "livr", d: 1, r: true, t: "Somos livres para escolher, mesmo quando tudo nos empurra para um lado." },
+  { e: "livr", d: -1, r: true, t: "Nossas escolhas são resultado da genética, da criação e do ambiente em que vivemos." },
+  { e: "livr", d: -1, t: "Se outra pessoa tivesse nascido exatamente na minha situação, faria as mesmas escolhas que eu." },
+  { e: "livr", d: 1, t: "Uma pessoa sempre pode ser responsabilizada pelo que faz." },
+  { e: "livr", d: -1, t: "A sensação de que escolhemos livremente é uma ilusão do cérebro." },
+  // Fonte: Experiência (-) x Razão (+)
+  { e: "font", d: -1, r: true, t: "Só posso confiar no que vejo, ouço ou experimento." },
+  { e: "font", d: 1, r: true, t: "A matemática prova verdades que nenhuma experiência poderia ensinar." },
+  { e: "font", d: -1, t: "Ao nascer, a mente é como uma folha em branco." },
+  { e: "font", d: 1, t: "Pensando com cuidado, é possível descobrir verdades sem sair da cadeira." },
+  { e: "font", d: -1, t: "Uma ideia só vale alguma coisa se puder ser testada na prática." },
+  // Certeza: Dúvida (-) x Convicção (+)
+  { e: "cert", d: 1, r: true, t: "É possível ter certeza absoluta sobre algumas coisas." },
+  { e: "cert", d: -1, r: true, t: "Antes de acreditar em algo, devemos duvidar de tudo." },
+  { e: "cert", d: -1, t: "Talvez nunca possamos saber como o mundo realmente é." },
+  { e: "cert", d: 1, t: "Mudar de opinião com frequência é sinal de que não pensamos bem." },
+  { e: "cert", d: -1, t: "Não tomar partido sobre questões difíceis traz mais paz do que escolher um lado." },
+  // Verdade: Relativa (-) x Universal (+)
+  { e: "verd", d: -1, r: true, t: "O que é certo ou errado depende da cultura de cada povo." },
+  { e: "verd", d: 1, r: true, t: "Existem verdades que valem para todos, em qualquer época e lugar." },
+  { e: "verd", d: -1, t: "Cada pessoa tem a sua verdade, e nenhuma vale mais do que a outra." },
+  { e: "verd", d: 1, t: "Alguns atos são errados mesmo que uma sociedade inteira os aprove." },
+  { e: "verd", d: 1, t: "A ciência descobre como o mundo é, e não apenas uma versão possível dele." },
+  // Ética: Consequências (-) x Deveres (+)
+  { e: "etic", d: 1, r: true, t: "Mentir é errado mesmo quando a mentira evitaria um sofrimento." },
+  { e: "etic", d: -1, r: true, t: "A melhor ação é a que traz mais felicidade para o maior número de pessoas." },
+  { e: "etic", d: -1, t: "Os fins justificam os meios quando o resultado é muito bom." },
+  { e: "etic", d: 1, t: "Uma promessa deve ser cumprida mesmo quando quebrá-la seria melhor para todos." },
+  { e: "etic", d: -1, t: "Seria certo sacrificar uma pessoa para salvar outras cinco." },
+  // Felicidade: Prazer (-) x Virtude (+)
+  { e: "feli", d: -1, r: true, t: "Uma vida feliz é uma vida com muitos momentos de prazer." },
+  { e: "feli", d: 1, r: true, t: "Ser uma boa pessoa é mais importante do que se sentir bem." },
+  { e: "feli", d: -1, t: "Devemos aproveitar a vida agora, porque o futuro é incerto." },
+  { e: "feli", d: 1, t: "A felicidade verdadeira vem de dominar os próprios desejos." },
+  { e: "feli", d: -1, t: "Evitar a dor e o sofrimento é o principal objetivo da vida." },
+  // Sentido: Criado (-) x Dado (+)
+  { e: "sent", d: 1, r: true, t: "Cada pessoa nasce com um propósito a cumprir." },
+  { e: "sent", d: -1, r: true, t: "A vida não tem um sentido pronto: somos nós que o criamos." },
+  { e: "sent", d: 1, t: "Existe uma natureza humana que define o que devemos ser." },
+  { e: "sent", d: -1, t: "Somos aquilo que fazemos de nós mesmos." },
+  { e: "sent", d: 1, t: "O universo segue uma ordem com finalidade." },
+  // Natureza humana: Egoísta (-) x Bondosa (+)
+  { e: "natu", d: -1, r: true, t: "Sem leis e punições, as pessoas viveriam brigando." },
+  { e: "natu", d: 1, r: true, t: "O ser humano nasce bom; é a sociedade que o corrompe." },
+  { e: "natu", d: -1, t: "No fundo, todo mundo age pensando no próprio interesse." },
+  { e: "natu", d: 1, t: "A maioria das pessoas ajudaria um desconhecido mesmo sem receber nada em troca." },
+  { e: "natu", d: 1, t: "Confiar nas pessoas é mais natural do que desconfiar delas." },
+  // Coletivo: Indivíduo (-) x Comunidade (+)
+  { e: "cole", d: 1, r: true, t: "O bem da comunidade vem antes dos desejos de cada um." },
+  { e: "cole", d: -1, r: true, t: "Cada pessoa é a principal responsável pelo próprio sucesso." },
+  { e: "cole", d: 1, t: "Eu sou quem sou por causa das pessoas com quem convivo." },
+  { e: "cole", d: -1, t: "A sociedade não deve impor um modo de vida a ninguém." },
+  { e: "cole", d: 1, t: "As riquezas e os recursos deveriam ser divididos de forma mais igual." },
+  // Poder: Autoridade (-) x Autonomia (+)
+  { e: "pode", d: -1, r: true, t: "Um governo forte é necessário para manter a ordem." },
+  { e: "pode", d: 1, r: true, t: "Ninguém deveria obedecer a uma lei que considera injusta." },
+  { e: "pode", d: -1, t: "As tradições e as instituições guardam uma sabedoria que não devemos desprezar." },
+  { e: "pode", d: 1, t: "As decisões deveriam ficar o mais perto possível das pessoas comuns." },
+  { e: "pode", d: -1, t: "Em tempos de crise, é aceitável limitar algumas liberdades." }
+];
+
+/* Posições aproximadas de cada pensador nos 12 eixos, na ordem:
+   Realidade, Sagrado, Liberdade, Fonte, Certeza, Verdade, Ética, Felicidade,
+   Sentido, Natureza humana, Coletivo, Poder (de -1 a +1). */
+const FILOSOFOS = [
+  { n: "Sócrates", ep: "Grécia, séc. V a.C.", ideia: "Uma vida sem reflexão não vale a pena ser vivida; sabe mais quem reconhece que não sabe.", v: [.6, .4, .4, .6, -.5, .8, .6, .9, .3, .4, .4, .3] },
+  { n: "Platão", ep: "Grécia, séc. IV a.C.", ideia: "O mundo que vemos é sombra de um mundo de ideias perfeitas, alcançado pela razão.", v: [1, .6, .3, .9, .8, 1, .5, .8, .8, 0, .7, -.7] },
+  { n: "Aristóteles", ep: "Grécia, séc. IV a.C.", ideia: "A felicidade é viver de acordo com a virtude, que é a justa medida entre dois extremos.", v: [.2, .3, .5, -.2, .5, .8, .3, .9, .9, .3, .7, -.3] },
+  { n: "Epicuro", ep: "Grécia, séc. III a.C.", ideia: "Ser feliz é viver sem dor no corpo e sem perturbação na alma, com amigos e prazeres simples.", v: [-.9, -.7, .6, -.8, .2, .2, -.6, -.8, -.3, .2, 0, .3] },
+  { n: "Pirro", ep: "Grécia, séc. IV a.C.", ideia: "Como nada pode ser conhecido com certeza, suspender o julgamento traz tranquilidade.", v: [0, 0, 0, -.2, -1, -.6, 0, .4, -.2, 0, 0, .2] },
+  { n: "Sêneca", ep: "Roma, séc. I", ideia: "Não controlamos o que acontece, só como respondemos; a virtude basta para ser feliz.", v: [-.3, .2, -.3, -.2, .5, .8, .6, .9, .8, .3, .5, -.1] },
+  { n: "Confúcio", ep: "China, séc. V a.C.", ideia: "A boa sociedade nasce de pessoas virtuosas que respeitam os laços da família e da comunidade.", v: [.2, .3, .4, -.2, .5, .6, .6, .9, .6, .5, .9, -.6] },
+  { n: "Lao-Tsé", ep: "China, séc. VI a.C.", ideia: "Seguir o Tao é agir sem forçar, com simplicidade, como a água que contorna a pedra.", v: [.4, .2, -.3, -.4, -.5, .3, -.2, .4, .4, .7, .3, .8] },
+  { n: "Buda", ep: "Índia, séc. V a.C.", ideia: "O sofrimento nasce do apego, e é possível se libertar dele pelo caminho do meio.", v: [.2, .2, -.4, -.6, -.2, .6, .2, .9, .3, .4, .5, .4] },
+  { n: "Agostinho", ep: "Norte da África, séc. IV", ideia: "O coração humano vive inquieto enquanto não repousa em Deus.", v: [.9, 1, .2, .4, .8, 1, .7, .8, 1, -.7, .5, -.5] },
+  { n: "Tomás de Aquino", ep: "Itália, séc. XIII", ideia: "Fé e razão não se opõem: as duas levam à mesma verdade.", v: [.7, 1, .7, -.1, .8, 1, .6, .8, 1, .3, .6, -.5] },
+  { n: "Maquiavel", ep: "Itália, séc. XVI", ideia: "Quem governa precisa ver a política como ela é, e não como gostaria que fosse.", v: [-.2, -.4, .2, -.6, .2, -.2, -.9, 0, -.3, -.9, .2, -.8] },
+  { n: "Montaigne", ep: "França, séc. XVI", ideia: "Que sei eu? Cada um chama de barbárie aquilo que não é costume de sua terra.", v: [-.1, 0, .3, -.7, -.9, -.7, -.1, -.2, -.4, .3, -.4, 0] },
+  { n: "Descartes", ep: "França, séc. XVII", ideia: "Penso, logo existo: duvidando de tudo, chego a uma primeira certeza.", v: [.6, .6, .9, 1, .6, .9, .3, .4, .4, 0, -.3, -.1] },
+  { n: "Hobbes", ep: "Inglaterra, séc. XVII", ideia: "Sem um poder comum, a vida seria uma guerra de todos contra todos.", v: [-.9, -.2, -.7, -.6, .5, -.3, -.4, -.4, -.3, -1, .2, -1] },
+  { n: "Espinosa", ep: "Holanda, séc. XVII", ideia: "Deus e a natureza são uma só coisa; ser livre é compreender as causas do que nos move.", v: [-.2, -.7, -1, .9, .8, .9, -.2, .5, .3, .2, .3, .4] },
+  { n: "Locke", ep: "Inglaterra, séc. XVII", ideia: "A mente nasce como folha em branco, e todos têm direito natural à vida, à liberdade e aos bens.", v: [.2, .4, .5, -1, .2, .6, .3, -.3, -.2, .5, -.7, .4] },
+  { n: "Hume", ep: "Escócia, séc. XVIII", ideia: "A razão é escrava das paixões; todo conhecimento vem da experiência e do hábito.", v: [-.4, -.8, -.6, -1, -.8, -.4, -.5, -.3, -.4, .4, .1, -.2] },
+  { n: "Rousseau", ep: "Genebra, séc. XVIII", ideia: "O ser humano nasce bom, e é a sociedade que o corrompe; a lei justa nasce da vontade geral.", v: [.3, .4, .8, -.2, .3, .4, .3, .2, .2, 1, .8, .5] },
+  { n: "Kant", ep: "Prússia, séc. XVIII", ideia: "Age de modo que a regra da tua ação possa valer para todos.", v: [.4, .4, 1, .6, .5, 1, 1, .8, .2, -.2, .1, .3] },
+  { n: "Mary Wollstonecraft", ep: "Inglaterra, séc. XVIII", ideia: "As mulheres não são inferiores por natureza, e sim privadas de educação.", v: [.2, .5, .7, .5, .4, .8, .5, .7, .2, .5, .2, .6] },
+  { n: "Edmund Burke", ep: "Irlanda, séc. XVIII", ideia: "A sociedade é um pacto entre os mortos, os vivos e os que vão nascer; mudanças bruscas destroem.", v: [.3, .6, .4, -.6, .2, .5, .3, .4, .6, -.5, .8, -.7] },
+  { n: "Bentham", ep: "Inglaterra, séc. XVIII", ideia: "O certo é aquilo que produz a maior felicidade para o maior número.", v: [-.6, -.8, -.5, -.8, .4, .3, -1, -1, -.4, -.3, .4, .1] },
+  { n: "Hegel", ep: "Alemanha, séc. XIX", ideia: "A história é o caminho do espírito tomando consciência da liberdade.", v: [1, .3, .3, .9, .7, .6, .4, .5, .7, 0, .9, -.6] },
+  { n: "Schopenhauer", ep: "Alemanha, séc. XIX", ideia: "A vida é movida por uma vontade cega que gera sofrimento; a compaixão e a arte aliviam.", v: [.6, -.6, -.9, .3, .4, .4, .2, .6, .4, -.8, -.3, -.2] },
+  { n: "Kierkegaard", ep: "Dinamarca, séc. XIX", ideia: "Cada pessoa precisa escolher a si mesma diante de Deus, num salto de fé.", v: [.6, 1, 1, .2, -.4, -.3, .4, .6, -.4, -.3, -1, .4] },
+  { n: "John Stuart Mill", ep: "Inglaterra, séc. XIX", ideia: "Sobre si mesmo, sobre o próprio corpo e a própria mente, o indivíduo é soberano.", v: [-.4, -.6, .3, -.9, -.2, .3, -.9, -.4, -.5, .3, -.6, .8] },
+  { n: "Marx", ep: "Alemanha, séc. XIX", ideia: "Não é a consciência que determina a vida, é a vida material que determina a consciência.", v: [-1, -1, -.5, -.4, .6, -.1, -.4, .1, -.4, .3, 1, 0] },
+  { n: "Thoreau", ep: "Estados Unidos, séc. XIX", ideia: "Diante de uma lei injusta, a desobediência civil é um dever.", v: [.3, .3, .8, -.5, .2, .6, .5, .6, -.2, .5, -.6, 1] },
+  { n: "Kropotkin", ep: "Rússia, séc. XIX", ideia: "A ajuda mútua é tão natural quanto a competição; podemos viver sem governo.", v: [-.7, -.9, .3, -.7, .4, .4, -.2, .2, -.2, .9, .9, 1] },
+  { n: "Nietzsche", ep: "Alemanha, séc. XIX", ideia: "Deus está morto: cabe a cada um criar novos valores e afirmar a vida.", v: [-.5, -1, -.2, -.3, -.7, -.9, -.4, .2, -1, -.4, -.9, .3] },
+  { n: "William James", ep: "Estados Unidos, séc. XIX", ideia: "Uma ideia é verdadeira na medida em que funciona e faz diferença na vida.", v: [0, .3, .8, -.8, -.5, -.6, -.5, -.2, -.6, .4, 0, .5] },
+  { n: "Simone Weil", ep: "França, séc. XX", ideia: "A atenção ao sofrimento do outro é a forma mais rara e pura de generosidade.", v: [.8, 1, .4, .4, .5, .9, .8, .9, .8, .3, .7, .3] },
+  { n: "Hannah Arendt", ep: "Alemanha e Estados Unidos, séc. XX", ideia: "O mal pode ser banal: nasce de pessoas comuns que deixam de pensar.", v: [0, -.2, .8, -.2, -.2, .3, .4, .6, -.4, .2, .6, .6] },
+  { n: "Sartre", ep: "França, séc. XX", ideia: "A existência precede a essência: estamos condenados a ser livres.", v: [-.5, -1, 1, -.3, -.3, -.5, .3, .2, -1, 0, .3, .8] },
+  { n: "Simone de Beauvoir", ep: "França, séc. XX", ideia: "Ninguém nasce mulher, torna-se mulher.", v: [-.5, -1, 1, -.4, -.4, -.4, .2, .2, -1, .2, .4, .8] },
+  { n: "Camus", ep: "Argélia e França, séc. XX", ideia: "A vida é absurda, e mesmo assim é preciso imaginar Sísifo feliz.", v: [-.4, -.9, .6, -.5, -.6, -.2, .4, -.3, -.9, .5, .3, .7] },
+  { n: "Karl Popper", ep: "Áustria e Inglaterra, séc. XX", ideia: "Uma teoria científica é aquela que pode ser posta à prova e refutada.", v: [-.2, -.5, .6, -.3, -.6, .8, -.2, 0, -.3, .2, -.5, .6] },
+  { n: "John Rawls", ep: "Estados Unidos, séc. XX", ideia: "Uma sociedade justa é a que escolheríamos sem saber que lugar ocuparíamos nela.", v: [0, -.3, .5, .3, .2, .6, .7, .2, -.3, .3, .5, .4] },
+  { n: "Paulo Freire", ep: "Brasil, séc. XX", ideia: "Ninguém educa ninguém, ninguém educa a si mesmo: as pessoas se educam entre si, mediatizadas pelo mundo.", v: [-.3, .3, .7, -.4, -.2, .2, .4, .3, -.6, .7, .9, .8] },
+  { n: "Frantz Fanon", ep: "Martinica e Argélia, séc. XX", ideia: "O colonialismo desumaniza colonizado e colonizador; a libertação é coletiva.", v: [-.5, -.6, .5, -.5, .4, -.3, -.5, .2, -.5, .2, .8, .6] }
+];
+
+/* Escolas e correntes: só os eixos que as definem (null = não se aplica). */
+const ESCOLAS = [
+  { n: "Platonismo", ideia: "A verdade está num mundo de ideias perfeitas, alcançado pela razão.", v: [1, .5, .3, .9, .8, 1, .5, .8, .8, 0, .7, -.7] },
+  { n: "Estoicismo", ideia: "Aceitar o que não depende de nós e viver de acordo com a razão e a virtude.", v: [-.3, .2, -.4, null, .5, .8, .6, 1, .8, .3, .5, null] },
+  { n: "Epicurismo", ideia: "Buscar prazeres simples, a amizade e a tranquilidade, sem medo dos deuses ou da morte.", v: [-.9, -.7, .6, -.8, .2, .2, -.6, -.9, -.3, .2, 0, .3] },
+  { n: "Ceticismo", ideia: "Duvidar de toda certeza e suspender o julgamento para viver em paz.", v: [0, 0, 0, -.3, -1, -.7, 0, .3, 0, 0, 0, .2] },
+  { n: "Ética das virtudes", ideia: "O centro da moral é o caráter: tornar-se uma pessoa virtuosa pela prática.", v: [null, null, .5, null, .4, .7, .3, 1, .8, .3, .6, null] },
+  { n: "Filosofia cristã medieval", ideia: "Razão e fé caminham juntas na busca de um Deus que dá sentido a tudo.", v: [.8, 1, .5, null, .8, 1, .6, .8, 1, -.2, .5, -.5] },
+  { n: "Racionalismo", ideia: "A razão é a fonte segura do conhecimento, acima dos sentidos.", v: [.4, .4, .5, 1, .8, .9, null, null, null, null, null, null] },
+  { n: "Empirismo", ideia: "Todo conhecimento começa pela experiência dos sentidos.", v: [-.4, -.3, 0, -1, -.3, .1, -.3, -.2, -.3, .4, -.3, .1] },
+  { n: "Contratualismo", ideia: "A sociedade nasce de um acordo entre pessoas para garantir paz e direitos.", v: [null, null, .3, null, null, .4, .3, null, null, -.5, .2, -.4] },
+  { n: "Utilitarismo", ideia: "A melhor ação é a que gera mais bem-estar para mais pessoas.", v: [-.5, -.6, null, -.8, null, .3, -1, -.8, -.4, null, .3, null] },
+  { n: "Ética kantiana", ideia: "Agir por dever, tratando cada pessoa como fim e nunca só como meio.", v: [null, null, 1, .6, null, 1, 1, .7, null, null, null, .3] },
+  { n: "Liberalismo", ideia: "A liberdade de cada indivíduo vem primeiro, e o poder deve ser limitado.", v: [null, null, .6, -.4, null, .4, null, null, -.3, .3, -.8, .7] },
+  { n: "Conservadorismo", ideia: "As tradições e as instituições guardam a sabedoria de muitas gerações.", v: [null, .5, null, -.5, null, .5, .3, .4, .6, -.5, .7, -.8] },
+  { n: "Materialismo histórico", ideia: "A história é movida pelas condições materiais e pela luta entre classes.", v: [-1, -1, -.5, -.4, .5, null, -.4, null, -.4, .3, 1, null] },
+  { n: "Realismo político", ideia: "A política deve ser pensada como ela é: uma disputa de poder entre pessoas movidas por interesses.", v: [-.6, -.3, -.3, -.6, .4, -.3, -.7, -.4, -.3, -1, .2, -1] },
+  { n: "Filosofia da libertação", ideia: "Pensar a partir de quem foi oprimido ou colonizado, para transformar a realidade junto com ele.", v: [-.3, 0, .6, -.4, .2, .1, -.2, .3, -.6, .6, .9, .8] },
+  { n: "Anarquismo", ideia: "As pessoas podem se organizar livremente, por ajuda mútua, sem governo.", v: [-.5, -.7, null, null, null, null, null, null, null, .9, .8, 1] },
+  { n: "Existencialismo", ideia: "Primeiro existimos, depois criamos quem somos com nossas escolhas.", v: [-.4, -.7, 1, null, -.4, -.4, null, null, -1, null, -.2, .6] },
+  { n: "Perspectivismo", ideia: "Não há uma verdade única, só interpretações; cabe a cada um criar os próprios valores.", v: [-.5, -1, -.2, -.3, -.7, -.9, -.4, .2, -1, -.4, -.9, .3] },
+  { n: "Pragmatismo", ideia: "Uma ideia vale pelo que ela faz funcionar na prática.", v: [null, null, .6, -.8, -.5, -.6, -.5, null, -.5, null, null, .4] },
+  { n: "Taoísmo", ideia: "Viver em harmonia com o Tao, com simplicidade e sem forçar a natureza.", v: [.3, .2, -.3, -.4, -.5, null, null, .4, .4, .7, .3, .8] },
+  { n: "Budismo", ideia: "Libertar-se do sofrimento abandonando o apego, pelo caminho do meio.", v: [.2, .2, -.4, -.6, -.2, .6, null, .9, .3, .4, .5, null] },
+  { n: "Ubuntu", ideia: "Eu sou porque nós somos: a humanidade de cada um depende dos outros.", v: [null, .3, null, null, null, .5, .2, .6, .4, .8, 1, null] }
+];
+
+/* ============ daqui para baixo não precisa mexer ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CHAVE = "doze-eixos";
+const RESPOSTAS = [
+  { v: 1, t: "Concordo totalmente", c: "var(--r1)" },
+  { v: .5, t: "Concordo", c: "var(--r2)" },
+  { v: 0, t: "Não sei / neutro", c: "var(--r3)" },
+  { v: -.5, t: "Discordo", c: "var(--r4)" },
+  { v: -1, t: "Discordo totalmente", c: "var(--r5)" }
+];
+const corArea = id => (AREAS.find(a => a.id === id) || AREAS[0]).cor;
+const eixoPor = id => EIXOS.find(e => e.id === id);
+
+function ler(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function grava(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function apaga(k) { try { localStorage.removeItem(k); } catch (e) {} }
+function aviso(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("visivel"); clearTimeout(aviso.t); aviso.t = setTimeout(() => t.classList.remove("visivel"), 2600); }
+function mostraTela(qual) {
+  ["inicio", "teste", "resultado"].forEach(t => $("tela-" + t).hidden = t !== qual);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- ordem das afirmações: alterna os eixos ---------- */
+function ordem(modo) {
+  const porEixo = EIXOS.map(e => AFIRMACOES.map((a, i) => ({ a, i })).filter(x => x.a.e === e.id && (modo === "completo" || x.a.r)));
+  const lista = [];
+  const max = Math.max(...porEixo.map(l => l.length));
+  for (let k = 0; k < max; k++) {
+    const rodada = porEixo.map(l => l[k]).filter(Boolean);
+    const passo = (k * 5) % rodada.length; /* gira o começo de cada rodada */
+    lista.push(...rodada.slice(passo), ...rodada.slice(0, passo));
+  }
+  return lista.map(x => x.i);
+}
+
+/* ---------- abertura ---------- */
+function montaAreas() {
+  $("areas").innerHTML = AREAS.map(ar => `
+    <div class="area-caixa" style="--c:${ar.cor}">
+      <h3>${esc(ar.nome)}</h3><p>${esc(ar.sub)}</p>
+      ${EIXOS.filter(e => e.area === ar.id).map(e => `
+        <div class="eixo-mini"><span class="nome">${esc(e.nome)}</span>
+          <span class="e">${e.icE} ${esc(e.esq)}</span><span class="x">ou</span><span>${esc(e.dir)} ${e.icD}</span>
+          <small>${esc(e.pergunta)}</small></div>`).join("")}
+    </div>`).join("");
+}
+function atualizaInicio() {
+  const p = ler(CHAVE + "-progresso");
+  const respondidas = p ? Object.keys(p.resp || {}).length : 0;
+  $("continuar").hidden = !(p && respondidas > 0);
+  if (p && respondidas) $("continuar-txt").textContent = `Você parou na afirmação ${p.pos + 1} de ${p.ordem.length} (versão ${p.modo === "rapido" ? "rápida" : "completa"}).`;
+  $("ultimo").hidden = !ler(CHAVE + "-ultimo");
+}
+
+/* ---------- questionário ---------- */
+let est = null;
+function comeca(modo) {
+  est = { modo, ordem: ordem(modo), pos: 0, resp: {} };
+  grava(CHAVE + "-progresso", est);
+  mostraTela("teste"); mostraAfirmacao();
+}
+function mostraAfirmacao() {
+  const total = est.ordem.length;
+  const idx = est.ordem[est.pos];
+  const a = AFIRMACOES[idx];
+  $("p-num").textContent = est.pos + 1;
+  $("p-total").textContent = total;
+  $("p-modo").textContent = est.modo === "rapido" ? "Versão rápida" : "Versão completa";
+  $("p-barra").style.width = (est.pos / total * 100) + "%";
+  const el = $("afirmacao");
+  el.classList.remove("entra"); void el.offsetWidth; el.classList.add("entra");
+  el.textContent = a.t;
+  const marcada = est.resp[idx];
+  $("respostas").innerHTML = RESPOSTAS.map((r, k) => `
+    <button type="button" class="resp${marcada === r.v ? " marcada" : ""}" style="--rc:${r.c}" data-v="${r.v}">
+      <span class="bola" aria-hidden="true"></span>${esc(r.t)}<kbd aria-hidden="true">${k + 1}</kbd></button>`).join("");
+  $("btn-voltar").disabled = est.pos === 0;
+  $("btn-voltar").style.visibility = est.pos === 0 ? "hidden" : "visible";
+}
+function responde(v) {
+  const idx = est.ordem[est.pos];
+  if (v === null) delete est.resp[idx]; else est.resp[idx] = v;
+  avanca();
+}
+function avanca() {
+  if (est.pos < est.ordem.length - 1) { est.pos++; grava(CHAVE + "-progresso", est); mostraAfirmacao(); }
+  else termina();
+}
+function termina() {
+  const valores = calcula(est.resp);
+  const ultimo = { valores, modo: est.modo, resp: est.resp, ordem: est.ordem, quando: new Date().toISOString() };
+  grava(CHAVE + "-ultimo", ultimo);
+  apaga(CHAVE + "-progresso");
+  history.replaceState(null, "", "?r=" + codifica(valores));
+  mostraResultado(valores, { proprio: true, resp: est.resp, ordem: est.ordem });
+}
+
+/* ---------- cálculo ---------- */
+function calcula(resp) {
+  return EIXOS.map(e => {
+    let soma = 0, n = 0;
+    for (const [i, v] of Object.entries(resp)) {
+      const a = AFIRMACOES[+i];
+      if (a && a.e === e.id) { soma += v * a.d; n++; }
+    }
+    return n ? soma / n : 0;
+  });
+}
+function afinidade(u, alvo) {
+  let soma = 0, peso = 0;
+  alvo.forEach((x, k) => { if (x !== null && x !== undefined) { soma += Math.abs(u[k] - x); peso++; } });
+  if (!peso) return 0;
+  /* quem é descrito por poucos eixos recebe um pequeno desconto, para não ganhar só por isso */
+  return (1 - soma / (2 * peso)) * (.85 + .15 * peso / alvo.length);
+}
+const codifica = vals => vals.map(x => Math.round((x + 1) * 50)).join("-");
+function decodifica(txt) {
+  const m = String(txt || "").match(/(?:[?&]r=)?((?:\d{1,3}-){11}\d{1,3})/);
+  if (!m) return null;
+  const nums = m[1].split("-").map(Number);
+  if (nums.length !== 12 || nums.some(n => isNaN(n) || n < 0 || n > 100)) return null;
+  return nums.map(n => n / 50 - 1);
+}
+function intensidade(x) {
+  const a = Math.abs(x);
+  if (a < .15) return null;
+  return a < .4 ? "leve" : a < .7 ? "moderada" : "forte";
+}
+function rotulo(e, x) {
+  const i = intensidade(x);
+  if (!i) return "Equilíbrio entre os dois lados";
+  return `Tendência ${i}: ${x < 0 ? e.esq : e.dir}`;
+}
+const iniciais = n => n.replace(/^(a|o|de|da|do)\s/i, "").split(/\s+/).filter(p => !/^(de|da|do|dos|das|e)$/i.test(p)).slice(0, 2).map(p => p[0]).join("").toUpperCase();
+
+/* ---------- resultado ---------- */
+let atual = null, colega = null;
+function mostraResultado(valores, info = {}) {
+  atual = { valores, ...info };
+  colega = null;
+  $("aviso-compartilhado").hidden = !!info.proprio;
+  const fil = FILOSOFOS.map(f => ({ ...f, a: afinidade(valores, f.v) })).sort((x, y) => y.a - x.a);
+  const esc_ = ESCOLAS.map(f => ({ ...f, a: afinidade(valores, f.v) })).sort((x, y) => y.a - x.a);
+  atual.fil = fil; atual.escolas = esc_;
+  const fortes = valores.map((x, k) => ({ x, e: EIXOS[k] })).filter(o => intensidade(o.x)).sort((p, q) => Math.abs(q.x) - Math.abs(p.x)).slice(0, 3);
+  $("res-titulo").innerHTML = `${esc(esc_[0].n.split(" ").slice(0, -1).join(" "))} <em>${esc(esc_[0].n.split(" ").slice(-1)[0])}</em>`;
+  $("res-frase").innerHTML = `Sua escola mais próxima é <b>${esc(esc_[0].n)}</b> (${Math.round(esc_[0].a * 100)}%) e você pensa parecido com <b>${esc(fil[0].n)}</b> (${Math.round(fil[0].a * 100)}%).` +
+    (fortes.length ? ` Seus traços mais marcados: <b>${fortes.map(o => esc(o.x < 0 ? o.e.esq : o.e.dir)).join("</b>, <b>")}</b>.` : " Você ficou perto do equilíbrio em quase todos os eixos.");
+  montaGrupos();
+  $("afins-filosofos").innerHTML = `<p class="rotulo-lista">Pensadores</p>` + fil.slice(0, 5).map((f, k) => cartaoAfim(f, k === 0)).join("") +
+    `<p class="rotulo-lista">Quem pensa mais diferente de você</p>` + cartaoAfim(fil[fil.length - 1], false, true);
+  $("afins-escolas").innerHTML = `<p class="rotulo-lista">Escolas e correntes</p>` + esc_.slice(0, 4).map((f, k) => cartaoAfim(f, k === 0)).join("");
+  montaRevisao(info.resp, info.ordem);
+  $("revisar").hidden = !info.resp;
+  $("btn-refazer").textContent = info.proprio ? "↻ Fazer de novo" : "Fazer o meu teste";
+  limpaComparacao();
+  mostraTela("resultado");
+}
+function cartaoAfim(f, primeiro, longe) {
+  return `<div class="afim${primeiro ? " primeiro" : ""}${longe ? " longe" : ""}">
+    <span class="ini" aria-hidden="true">${esc(iniciais(f.n))}</span>
+    <span class="nome">${esc(f.n)}${f.ep ? `<small>${esc(f.ep)}</small>` : ""}</span>
+    <span class="pct">${Math.round(f.a * 100)}%</span>
+    <span class="ideia">${esc(f.ideia)}</span></div>`;
+}
+function montaGrupos() {
+  const v = atual.valores;
+  $("grupos").innerHTML = AREAS.map(ar => `
+    <section class="grupo" style="--c:${ar.cor}">
+      <div class="grupo-titulo"><h2>${esc(ar.nome)}</h2><span>${esc(ar.sub)}</span></div>
+      ${EIXOS.map((e, k) => ({ e, k })).filter(o => o.e.area === ar.id).map(({ e, k }) => {
+        const x = v[k], pe = Math.round((1 - x) * 50), pd = 100 - pe;
+        const lado = x < 0 ? "E" : "D";
+        const txt = intensidade(x) ? e["txt" + lado] : `Você ficou no meio: vê razões dos dois lados. ${e.txtE.replace("Para você, ", "Uns pensam que ")} ${e.txtD.replace("Para você, ", "Outros, que ")}`;
+        const nomes = intensidade(x) ? e["nomes" + lado] : [...e.nomesE.slice(0, 2), ...e.nomesD.slice(0, 2)];
+        const c = colega ? colega.valores[k] : null;
+        return `<div class="eixo-res">
+          <div class="eixo-cab"><b>${esc(e.nome)}</b><span class="rotulo">${esc(rotulo(e, x))}</span></div>
+          <div class="barra-eixo">
+            <span class="polo e"><span class="ic" aria-hidden="true">${e.icE}</span>${esc(e.esq)}</span>
+            <div class="trilho" role="img" aria-label="${esc(e.esq)} ${pe}%, ${esc(e.dir)} ${pd}%">
+              <span class="lado e${pe >= 50 ? " forte" : ""}" style="width:${pe}%">${pe >= 12 ? pe + "%" : ""}</span>
+              <span class="lado d${pd > 50 ? " forte" : ""}" style="width:${pd}%">${pd >= 12 ? pd + "%" : ""}</span>
+              <span class="meio"></span>
+            </div>
+            <span class="polo d">${esc(e.dir)}<span class="ic" aria-hidden="true">${e.icD}</span></span>
+            ${c !== null ? (() => { const ce = Math.round((1 - c) * 50); return `<div class="colega-linha">
+              <div class="colega-barra" aria-hidden="true"><i class="${ce >= 50 ? "forte" : ""}" style="width:${ce}%"></i><i class="${ce < 50 ? "forte" : ""}" style="width:${100 - ce}%"></i></div>
+              <small><b>${esc(colega.nome)}:</b> ${esc(e.esq)} ${ce}% · ${esc(e.dir)} ${100 - ce}%</small></div>`; })() : ""}
+          </div>
+          <p class="eixo-txt">${esc(txt)}<span class="quem">${intensidade(x) ? "Quem pensa parecido" : "Dos dois lados"}: <b>${nomes.map(esc).join(", ")}</b></span></p>
+        </div>`;
+      }).join("")}
+    </section>`).join("");
+}
+function montaRevisao(resp, ord) {
+  if (!resp) { $("lista-respostas").innerHTML = ""; return; }
+  const idxs = (ord || Object.keys(resp).map(Number));
+  $("lista-respostas").innerHTML = idxs.map(i => {
+    const a = AFIRMACOES[i], v = resp[i];
+    const r = RESPOSTAS.find(x => x.v === v);
+    return `<li>${esc(a.t)} <span style="background:${r ? r.c : "var(--r3)"}">${r ? esc(r.t) : "Pulada"}</span></li>`;
+  }).join("");
+}
+
+/* ---------- comparar ---------- */
+function comparaCom(link, nome) {
+  const vals = decodifica(link);
+  if (!vals) { $("erro-comparar").hidden = false; $("erro-comparar").textContent = "Não reconheci esse link. Copie o link inteiro do resultado do colega."; return false; }
+  $("erro-comparar").hidden = true;
+  colega = { valores: vals, nome: (nome || "Colega").slice(0, 24) };
+  montaGrupos();
+  const a = afinidade(atual.valores, vals);
+  const difs = vals.map((x, k) => ({ d: Math.abs(x - atual.valores[k]), e: EIXOS[k] })).sort((p, q) => q.d - p.d);
+  $("resultado-comparar").hidden = false;
+  $("resultado-comparar").innerHTML = `Você e ${esc(colega.nome)} combinam <b>${Math.round(a * 100)}%</b>. Onde mais discordam: ${difs.slice(0, 3).map(o => esc(o.e.nome)).join(", ")}. Onde mais concordam: ${difs.slice(-3).reverse().map(o => esc(o.e.nome)).join(", ")}.`;
+  $("btn-limpar-comparar").hidden = false;
+  document.querySelector(".grupo").scrollIntoView({ behavior: "smooth" });
+  return true;
+}
+function limpaComparacao() {
+  colega = null;
+  $("resultado-comparar").hidden = true; $("erro-comparar").hidden = true; $("btn-limpar-comparar").hidden = true;
+  $("link-colega").value = ""; $("nome-colega").value = "";
+}
+
+/* ---------- link e imagem ---------- */
+function linkResultado() {
+  const u = new URL(location.href); u.search = "?r=" + codifica(atual.valores); u.hash = ""; return u.toString();
+}
+async function copiaLink() {
+  const txt = linkResultado();
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e2) {} t.remove(); }
+  aviso("Link copiado. Envie para quem quiser comparar!");
+}
+async function baixaImagem() {
+  try { await document.fonts.ready; } catch (e) {}
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), css = getComputedStyle(document.documentElement);
+  const cor = n => css.getPropertyValue(n).trim();
+  const serif = '"Fraunces", Georgia, serif', sans = '"Inter", system-ui, sans-serif';
+  g.fillStyle = cor("--fundo"); g.fillRect(0, 0, W, H);
+  g.fillStyle = cor("--destaque"); g.fillRect(0, 0, W, 14);
+  g.fillStyle = cor("--destaque"); g.font = `600 22px ${sans}`; g.fillText("12 EIXOS DA FILOSOFIA", 70, 84);
+  g.fillStyle = cor("--tinta"); g.font = `800 62px ${serif}`; g.fillText(atual.escolas[0].n, 70, 160);
+  g.fillStyle = cor("--apagado"); g.font = `400 28px ${sans}`;
+  g.fillText(`Pensa parecido com ${atual.fil[0].n} (${Math.round(atual.fil[0].a * 100)}%)`, 70, 208);
+  let y = 270;
+  AREAS.forEach(ar => {
+    const c = cor(ar.cor.replace(/var\((.+)\)/, "$1"));
+    g.textAlign = "left"; g.fillStyle = c; g.font = `700 20px ${sans}`; g.fillText(ar.nome.toUpperCase(), 70, y); y += 18;
+    EIXOS.filter(e => e.area === ar.id).forEach(e => {
+      const k = EIXOS.indexOf(e), x = atual.valores[k], pe = Math.round((1 - x) * 50);
+      g.fillStyle = cor("--tinta"); g.font = `600 22px ${sans}`;
+      g.textAlign = "left"; g.fillText(e.esq, 70, y + 34);
+      g.textAlign = "right"; g.fillText(e.dir, W - 70, y + 34);
+      const bx = 300, bw = W - 600, by = y + 14, bh = 30;
+      g.fillStyle = c;
+      g.globalAlpha = pe >= 50 ? 1 : .22; g.fillRect(bx, by, bw * pe / 100, bh);
+      g.globalAlpha = pe >= 50 ? .22 : 1; g.fillRect(bx + bw * pe / 100, by, bw * (100 - pe) / 100, bh); g.globalAlpha = 1;
+      g.strokeStyle = cor("--tinta"); g.lineWidth = 2; g.strokeRect(bx, by, bw, bh);
+      g.font = `700 18px ${sans}`; g.textAlign = "left"; g.fillStyle = pe >= 50 ? cor("--sobre-forte") : cor("--tinta"); if (pe >= 14) g.fillText(pe + "%", bx + 10, by + 22);
+      g.textAlign = "right"; g.fillStyle = pe >= 50 ? cor("--tinta") : cor("--sobre-forte"); if (100 - pe >= 14) g.fillText((100 - pe) + "%", bx + bw - 10, by + 22);
+      y += 54;
+    });
+    y += 34;
+  });
+  g.textAlign = "left"; g.fillStyle = cor("--apagado"); g.font = `600 20px ${sans}`; g.fillText("MAIS PARECIDOS COM VOCÊ", 70, y + 8);
+  g.fillStyle = cor("--tinta"); g.font = `600 30px ${serif}`;
+  g.fillText(atual.fil.slice(0, 3).map(f => `${f.n} ${Math.round(f.a * 100)}%`).join("   ·   "), 70, y + 50);
+  g.fillStyle = cor("--destaque"); g.font = `600 22px ${sans}`; g.textAlign = "right";
+  g.fillText("Faça o seu: Prática Filosófica", W - 70, H - 50);
+  const a = document.createElement("a"); a.download = "meus-12-eixos.png"; a.href = cv.toDataURL("image/png"); a.click();
+}
+
+/* ---------- eventos ---------- */
+document.querySelectorAll("[data-modo]").forEach(b => b.onclick = () => comeca(b.dataset.modo));
+$("btn-continuar").onclick = () => { est = ler(CHAVE + "-progresso"); if (est) { mostraTela("teste"); mostraAfirmacao(); } };
+$("btn-descartar").onclick = () => { apaga(CHAVE + "-progresso"); atualizaInicio(); };
+$("btn-ultimo").onclick = () => { const u = ler(CHAVE + "-ultimo"); if (u) { history.replaceState(null, "", "?r=" + codifica(u.valores)); mostraResultado(u.valores, { proprio: true, resp: u.resp, ordem: u.ordem }); } };
+$("respostas").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) responde(+b.dataset.v); });
+$("btn-voltar").onclick = () => { if (est.pos > 0) { est.pos--; grava(CHAVE + "-progresso", est); mostraAfirmacao(); } };
+$("btn-pular").onclick = () => responde(null);
+document.addEventListener("keydown", e => {
+  if ($("tela-teste").hidden || e.target.tagName === "INPUT") return;
+  const n = +e.key;
+  if (n >= 1 && n <= 5) { e.preventDefault(); responde(RESPOSTAS[n - 1].v); }
+  if (e.key === "Backspace" || e.key === "ArrowLeft") { e.preventDefault(); $("btn-voltar").click(); }
+});
+$("btn-link").onclick = copiaLink;
+$("btn-imagem").onclick = baixaImagem;
+$("btn-imprimir").onclick = () => window.print();
+$("btn-refazer").onclick = () => { history.replaceState(null, "", location.pathname); atualizaInicio(); mostraTela("inicio"); };
+$("link-fazer").onclick = e => { e.preventDefault(); $("btn-refazer").click(); };
+$("btn-comparar").onclick = () => comparaCom($("link-colega").value, $("nome-colega").value.trim());
+$("link-colega").addEventListener("keydown", e => { if (e.key === "Enter") $("btn-comparar").click(); });
+$("btn-limpar-comparar").onclick = () => { limpaComparacao(); montaGrupos(); };
+
+/* tema claro e escuro, igual ao resto do site */
+function rotuloTema() { const escuro = document.documentElement.dataset.tema === "escuro"; $("tema").textContent = escuro ? "☀️" : "🌙"; $("tema").title = escuro ? "Modo claro" : "Modo escuro"; }
+$("tema").onclick = () => {
+  const escuro = document.documentElement.dataset.tema !== "escuro";
+  if (escuro) document.documentElement.dataset.tema = "escuro"; else delete document.documentElement.dataset.tema;
+  try { localStorage.setItem("tema", escuro ? "escuro" : "claro"); } catch (e) {}
+  rotuloTema();
+};
+rotuloTema();
+
+/* ---------- início: abre um resultado compartilhado, se houver ---------- */
+montaAreas();
+atualizaInicio();
+const compartilhado = decodifica(location.search);
+if (compartilhado) {
+  const u = ler(CHAVE + "-ultimo");
+  const meu = u && codifica(u.valores) === codifica(compartilhado);
+  mostraResultado(compartilhado, meu ? { proprio: true, resp: u.resp, ordem: u.ordem } : {});
+}
+</script>
+</body>
+</html>
