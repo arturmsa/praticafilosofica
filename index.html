@@ -60,7 +60,7 @@ h1 span{color:var(--destaque);font-style:italic}
 .contagem{font-size:.88rem;color:var(--apagado)}
 
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;padding-bottom:48px}
-.cartao{--cor:var(--destaque);position:relative;display:flex;align-items:flex-start;gap:14px;background:var(--cartao);border:1px solid var(--borda);border-radius:4px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.cartao{position:relative;display:flex;align-items:flex-start;gap:14px;background:var(--cartao);border:1px solid var(--borda);border-radius:4px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
 .cartao:hover,.cartao:focus-visible{transform:translateY(-2px);border-color:var(--tinta);box-shadow:5px 5px 0 var(--destaque);outline:none}
 .cartao:hover h2{color:var(--destaque)}
 .icone{flex-shrink:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;background:color-mix(in srgb,var(--cor) 15%,transparent)}
@@ -131,6 +131,49 @@ body.pix-escondido .pix-flutuante,body.pix-escondido .pix-botao{opacity:0;pointe
   .pix-flutuante{top:auto;bottom:74px;transform:none}
 }
 @media print{.pix-flutuante,.pix-botao{display:none!important}}
+/* Como funciona: botão do cartão e janela com prints e explicação */
+.caixa-cartao{--cor:var(--destaque);position:relative;display:flex}
+.caixa-cartao .cartao{flex:1}
+.caixa-cartao.com-detalhe .cartao{padding-bottom:46px}
+.ver-mais{position:absolute;left:76px;bottom:12px;z-index:2;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;padding:5px 12px;border-radius:999px;border:1.5px solid var(--borda);background:var(--cartao);color:var(--tinta);display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,color .2s}
+.ver-mais:hover,.ver-mais:focus-visible{border-color:var(--destaque);color:var(--destaque);outline:none}
+.ver-mais b{font-size:.95rem;line-height:1}
+dialog.detalhe{border:1px solid var(--tinta);border-radius:4px;background:var(--cartao);color:var(--tinta);padding:0;width:min(980px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;box-shadow:10px 10px 0 var(--destaque);overflow:auto}
+dialog.detalhe::backdrop{background:rgba(0,0,0,.55)}
+.d-topo{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--cartao);border-bottom:1px solid var(--borda)}
+.d-topo .icone{width:46px;height:46px}
+.d-topo h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.45rem;line-height:1.15}
+.d-fechar{margin-left:auto;flex-shrink:0;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--borda);background:var(--cartao);color:var(--tinta);font-size:1.3rem;line-height:1;cursor:pointer}
+.d-fechar:hover{border-color:var(--destaque);color:var(--destaque)}
+.d-galeria{position:relative;background:var(--fundo2);padding:18px 20px 10px}
+.d-galeria figure{margin:0}
+.d-galeria img{display:block;width:100%;aspect-ratio:1120/700;object-fit:cover;object-position:top;border:1px solid var(--borda);border-radius:4px;background:var(--cartao)}
+.d-galeria figcaption{font-size:.86rem;color:var(--apagado);margin-top:8px;min-height:1.3em}
+.d-galeria figcaption b{color:var(--destaque);font-weight:600;margin-right:6px}
+.d-seta{position:absolute;top:calc(18px + (100% - 64px) / 2);transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--tinta);background:var(--cartao);color:var(--tinta);font-size:1.2rem;cursor:pointer;box-shadow:3px 3px 0 var(--destaque);display:grid;place-items:center}
+.d-seta:hover{color:var(--destaque)}
+.d-seta.ant{left:8px}.d-seta.prox{right:8px}
+.d-minis{display:flex;gap:8px;padding:4px 20px 16px;background:var(--fundo2);border-bottom:1px solid var(--borda);overflow-x:auto}
+.d-minis button{flex-shrink:0;width:112px;padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.d-minis button img{display:block;width:100%;aspect-ratio:1120/700;object-fit:cover;object-position:top;border-radius:2px}
+.d-minis button:hover{opacity:1}
+.d-minis button[aria-current="true"]{opacity:1;border-color:var(--destaque)}
+.d-texto{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:22px 20px 8px}
+.d-texto h3{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--destaque);margin-bottom:8px}
+.d-texto p{font-size:.98rem;line-height:1.6}
+.d-texto ol{padding-left:1.2em;display:flex;flex-direction:column;gap:8px;font-size:.95rem;line-height:1.5}
+.d-texto ol li::marker{color:var(--destaque);font-weight:700}
+.d-rodape{display:flex;justify-content:flex-end;padding:14px 20px 20px}
+.d-abrir{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;text-decoration:none;color:#fff;background:var(--destaque);padding:10px 20px;border-radius:999px;transition:filter .2s}
+.d-abrir:hover{filter:brightness(1.1)}
+@media (max-width:760px){
+  dialog.detalhe{width:100%;max-width:none;max-height:100dvh;height:100dvh;border:none;border-radius:0;box-shadow:none}
+  .d-topo h2{font-size:1.2rem}
+  .d-texto{grid-template-columns:1fr;gap:20px}
+  .d-seta{width:36px;height:36px}
+  .d-minis button{width:84px}
+  .d-rodape .d-abrir{width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -195,6 +238,25 @@ body.pix-escondido .pix-flutuante,body.pix-escondido .pix-botao{opacity:0;pointe
     <p class="rodape-site rodape-fim">Prática Filosófica · materiais interativos para a sala de aula</p>
   </div>
 </footer>
+
+<dialog class="detalhe" id="detalhe" aria-labelledby="d-titulo">
+  <div class="d-topo">
+    <div class="icone" id="d-icone" aria-hidden="true"></div>
+    <div><div class="area" id="d-area"></div><h2 id="d-titulo"></h2></div>
+    <button type="button" class="d-fechar" id="d-fechar" aria-label="Fechar">×</button>
+  </div>
+  <div class="d-galeria">
+    <figure><img id="d-img" alt=""><figcaption id="d-legenda"></figcaption></figure>
+    <button type="button" class="d-seta ant" id="d-ant" aria-label="Print anterior">‹</button>
+    <button type="button" class="d-seta prox" id="d-prox" aria-label="Próximo print">›</button>
+  </div>
+  <div class="d-minis" id="d-minis" role="group" aria-label="Prints da atividade"></div>
+  <div class="d-texto">
+    <div><h3>O que faz</h3><p id="d-texto"></p></div>
+    <div><h3>Como usar em aula</h3><ol id="d-passos"></ol></div>
+  </div>
+  <div class="d-rodape"><a class="d-abrir" id="d-abrir" href="#">Abrir atividade →</a></div>
+</dialog>
 
 <aside class="pix-flutuante" id="pix-flutuante" aria-label="Apoie o site via Pix">
   <div class="pf-topo"><span class="pf-rotulo">Apoie via Pix</span><button type="button" class="pf-fechar" id="pf-fechar" aria-label="Recolher o Pix">×</button></div>
@@ -387,6 +449,100 @@ const CORES = {
   "Gestão escolar": "var(--gestao)"
 };
 
+/* =====================================================================
+   DETALHES DE CADA ATIVIDADE (botão "Como funciona" dos cartões)
+   "prints": a legenda de cada imagem, na ordem. As imagens ficam em
+   prints/<pasta>-1.webp, prints/<pasta>-2.webp e assim por diante.
+   "texto": o que a atividade faz. "passos": dicas de uso em aula.
+   ===================================================================== */
+const DETALHES = {
+  "anel-de-giges-twine": {
+    prints: ["A abertura conta quem é Giges", "Cada escolha abre um caminho da história", "As decisões levam a finais diferentes"],
+    texto: "Uma história interativa baseada no mito que Glauco conta na República de Platão. O estudante vive a história de Giges, o pastor que encontra um anel capaz de deixá-lo invisível, e decide o que fazer a cada passo. Cada caminho termina numa pergunta sobre justiça: alguém seria justo se ninguém pudesse ver?",
+    passos: ["Projete a história e deixe a turma votar em cada escolha.", "Peça que duplas percorram caminhos diferentes e comparem os finais.", "Feche com a pergunta de Glauco: a justiça vale por si ou só pela reputação?"]
+  },
+  "dilema-do-prisioneiro": {
+    prints: ["O jogo: ficar em silêncio ou entregar o outro", "As penas acumuladas mostram o resultado de cada rodada", "O torneio animado entre oito estratégias"],
+    texto: "O estudante joga contra a máquina, rodada após rodada, escolhendo cooperar ou trair, e tenta descobrir a estratégia secreta do adversário. Depois, assiste a um torneio entre oito estratégias, como olho por olho e sempre trair, para ver qual se sai melhor no longo prazo.",
+    passos: ["Antes de jogar, pergunte o que cada um faria numa rodada única.", "Compare os placares da turma e discuta por que a confiança compensa.", "Ligue o torneio a Hobbes e ao contrato social: por que cooperar sem um poder que obrigue?"]
+  },
+  "roleta-etica": {
+    prints: ["As duas roletas: dilema e lente ética", "O caso sorteado com a lente que o grupo vai defender"],
+    texto: "Duas roletas: a primeira sorteia um dilema do cotidiano e a segunda sorteia a lente ética (utilitarismo, Kant, ética das virtudes, ética do cuidado, Ubuntu e outras) que o grupo precisa usar para defender uma posição. Cada lente tem versão simples e aprofundada, e as reviravoltas mudam o caso no meio do debate. Há temas como escola e vida, Consciência Negra, violência contra a mulher e administração.",
+    passos: ["Divida a turma em grupos e gire uma lente para cada um.", "Dê poucos minutos de preparação e abra a defesa para a turma.", "Use a reviravolta para testar se a lente se sustenta quando o caso muda."]
+  },
+  "escolha-seu-filosofo": {
+    prints: ["Ideias de filósofos espalhadas pelo céu", "As ideias escolhidas montam o perfil filosófico"],
+    texto: "O estudante escolhe, entre frases de vários pensadores, as ideias com que mais concorda e as leva para a ágora. A página monta o perfil dele, mostrando de quais correntes ele se aproxima. Há três partes: filósofos e correntes, tipos de conhecimento e formas de saber.",
+    passos: ["Use como sondagem no início do conteúdo de escolas filosóficas.", "Peça que cada um justifique por escrito a ideia que mais pesou no perfil.", "Compare perfis da turma e discuta onde as correntes se cruzam."]
+  },
+  "quadro-interativo-etica-aristotelica": {
+    prints: ["O banco de palavras ao lado e o quadro das virtudes", "Cada virtude fica entre um vício por falta e um por excesso"],
+    texto: "Um exercício sobre a virtude como justa medida, de Aristóteles. O estudante arrasta as palavras do banco para completar o quadro: em cada linha, a virtude fica no meio, com o vício por falta de um lado e o vício por excesso do outro. Ao final, a página confere as respostas.",
+    passos: ["Explique o exemplo da coragem, entre a covardia e a temeridade.", "Deixe completarem em duplas e confiram juntos.", "Peça exemplos atuais de cada vício, da escola ou das redes sociais."]
+  },
+  "agora-mapas": {
+    prints: ["O editor com as ferramentas de conceitos e ligações", "Um modelo pronto: Mudança e permanência", "O modo de apresentação do mapa"],
+    texto: "Um editor de mapas conceituais pensado para a filosofia. Dá para criar conceitos, filósofos, obras, citações e períodos, ligar tudo com frases de ligação e tipos de relação, e organizar o mapa automaticamente. Traz modelos prontos, modo de apresentação, leitura do mapa em frases e exportação como imagem ou arquivo.",
+    passos: ["Comece por um modelo pronto e peça que a turma complete.", "Use as proposições para conferir se cada ligação forma uma frase com sentido.", "Peça um mapa como revisão de um conteúdo e apresente os melhores."]
+  },
+  "rede-filosofica": {
+    prints: ["A rede: cada ponto é um filósofo e cada linha uma relação", "A linha do tempo, com os filósofos em ordem histórica", "O mapa-múndi com a origem de cada pensador"],
+    texto: "Um mapa em rede de 128 filósofos, da Grécia antiga ao pensamento decolonial. Cada linha mostra uma relação: influência, mestre e discípulo, crítica ou diálogo. Ao clicar num nome aparecem citações e obras. Há três formas de ver (rede, linha do tempo e mapa-múndi) e ferramentas para achar caminhos entre dois filósofos, seguir trilhas temáticas, comparar pensadores e responder desafios.",
+    passos: ["Peça o caminho entre dois filósofos distantes e discuta cada passo.", "Use as trilhas para introduzir um tema, como ética ou política.", "Mostre as vozes fora do cânone e pergunte quem costuma ficar de fora."]
+  },
+  "rede-lusofona": {
+    prints: ["A rede de autores de língua portuguesa", "A linha do tempo das correntes", "O mapa entre Brasil, Portugal e África"],
+    texto: "A irmã da Rede Filosófica, com 132 autores do Brasil, de Portugal e da África lusófona: influências, diálogos, polêmicas, correntes e conceitos. Tem rede, linha do tempo, mapa-múndi, caminhos entre autores, trilhas para a sala e desafios.",
+    passos: ["Use para mostrar que também se faz filosofia em língua portuguesa.", "Peça o caminho entre um autor brasileiro e um africano.", "Combine com Literatura: siga as trilhas do modernismo ou do pensamento negro."]
+  },
+  "wiki-filosofica": {
+    prints: ["A página inicial com o verbete do dia", "Um verbete com o mapa das ligações", "Os verbetes ligados entre si, como numa enciclopédia"],
+    texto: "Um dicionário filosófico para o Ensino Médio com 369 verbetes ligados entre si, como numa enciclopédia. Cada verbete tem definição, exemplos, os conceitos ligados e os pensadores relacionados. Dá para navegar de conceito em conceito, buscar pela letra e guardar favoritos.",
+    passos: ["Peça que cada estudante parta de um conceito e chegue a outro só pelas ligações.", "Use o verbete do dia como aquecimento da aula.", "Indique como consulta durante uma redação ou um seminário."]
+  },
+  "plataforma-de-organizacao-de-leis": {
+    prints: ["As disposições à esquerda e os capítulos da lei à direita", "As disposições já arrastadas para os capítulos", "A conferência mostra o que está certo e o que falta"],
+    texto: "O estudante recebe as disposições de uma lei misturadas e precisa colocá-las nos capítulos certos. Há o Código de Defesa do Consumidor, a CLT, o ECA, a Lei Maria da Penha e a Política Nacional do Meio Ambiente. Ao final, a página confere a organização. Também há uma parte para a turma criar a própria lei.",
+    passos: ["Comece pelo Código de Defesa do Consumidor, que é o mais próximo do dia a dia.", "Peça que expliquem por que cada disposição pertence ao capítulo escolhido.", "Feche com a turma escrevendo uma lei para a escola em Criar Lei."]
+  },
+  "redacao-interativa": {
+    prints: ["Os campos da introdução e o visor do texto", "Conectivos e qualificadores montam a frase na hora", "A redação completa reunida no fim"],
+    texto: "Uma prática de redação dissertativa passo a passo. O estudante preenche tema, tese, repertório e argumentos e escolhe conectivos e qualificadores. O Visor mostra o texto se formando em tempo real. Há abas para introdução, dois desenvolvimentos, conclusão e a redação completa, além de modelos de introdução.",
+    passos: ["Projete o Visor e construa uma introdução com a turma.", "Peça que troquem só os conectivos e percebam a mudança de sentido.", "Use a redação completa como rascunho para a versão final no papel."]
+  },
+  "cordel-filosofico": {
+    prints: ["A arrumação: métrica, forma e quem escreve", "A peleja com a contagem de sílabas e rimas", "O folheto pronto para imprimir"],
+    texto: "Sozinho, em dupla ou em trio, os estudantes escrevem uma peleja de cordel a partir de um mote, sorteado ou criado pela turma. A página conta as sílabas de cada verso, avisa se a rima bateu e sugere rimas. Há várias formas (sete sílabas, galope à beira-mar, décima, sextilha, quadras ou livre). No fim, a peleja vira um folheto com capa ilustrada para imprimir.",
+    passos: ["Sorteie um mote filosófico e forme duplas de poetas.", "Use o modo palco para declamar as estrofes para a turma.", "Imprima os folhetos e monte um varal de cordel na escola."]
+  },
+  "biblioteca-escolar-jose-de-alencar": {
+    prints: ["O painel com os números da biblioteca", "O acervo com os livros cadastrados", "Os empréstimos e as devoluções"],
+    texto: "Um sistema simples para a biblioteca da escola: cadastro do acervo, inscrição de leitores, registro de empréstimos e devoluções e aviso dos empréstimos vencidos. Os dados ficam guardados no navegador do computador onde ele é usado.",
+    passos: ["Use sempre no mesmo computador da biblioteca, porque os dados ficam nele.", "Cadastre os leitores só com o necessário, como nome e turma.", "Confira no painel, toda semana, os empréstimos vencidos."]
+  },
+  "arquivo-digital": {
+    prints: ["A consulta ao arquivo, com busca e filtros", "A ficha com a trajetória do estudante", "O modo edição, protegido por senha"],
+    texto: "Uma consulta ao arquivo de estudantes ligada ao Google Planilhas. Dá para buscar por nome ou matrícula, filtrar por ano, turma e situação, abrir a ficha com a trajetória de cada estudante e baixar a lista. Com a senha, a secretaria pode adicionar, editar e excluir registros, que são gravados direto na planilha.",
+    passos: ["Mantenha a senha só com quem cuida da secretaria.", "Use o filtro de ano e situação para montar listas rapidamente.", "Baixe a lista em CSV quando precisar abrir no Excel."]
+  },
+  "filosofia-enem": {
+    prints: ["A ideia central: a resposta costuma estar no texto", "As questões de Aristóteles, com palavras-chave marcadas"],
+    texto: "Um ranking dos filósofos mais cobrados no ENEM. Ao clicar num filósofo aparecem as questões dele, com as palavras-chave marcadas no texto, na referência e nas alternativas, para mostrar que a resposta quase sempre já está escrita no enunciado. Há modo treino e um teste com questões sorteadas.",
+    passos: ["Mostre primeiro uma questão com as marcações e explique a estratégia.", "Depois ligue o modo treino e peça que achem as palavras-chave sozinhos.", "Use o teste de 10 questões como simulado rápido."]
+  },
+  "cadeira-do-ceo": {
+    prints: ["A abertura do jogo e os quatro pilares", "Cada carta traz uma decisão de quem fala com o CEO", "Arraste a carta para um lado ou para o outro para decidir"],
+    texto: "Um jogo de decisões no estilo Reigns sobre ética empresarial. O estudante comanda uma empresa e decide arrastando cartas para a esquerda ou para a direita, tentando equilibrar quatro pilares: equipe, clientes, caixa e reputação. Há desafios com prazo e apostas arriscadas, e quem cai da cadeira segue a vida em outra carreira, como deputado, sindicalista, dono de lanchonete ou professor.",
+    passos: ["Deixe jogar livremente por alguns minutos.", "Peça que anotem a decisão mais difícil e o pilar que sacrificaram.", "Discuta se uma empresa pode ser ética e lucrativa ao mesmo tempo."]
+  },
+  "livreto-a5": {
+    prints: ["Envie um PDF e escolha como a impressora trabalha", "Como as folhas vão sair, frente e verso", "O passo a passo para imprimir, cortar e empilhar"],
+    texto: "Uma ferramenta de impressão. O professor envia um PDF e recebe as páginas organizadas para imprimir em A4 deitada, com duas páginas por lado. Depois é só cortar ao meio, empilhar e encadernar: frente e verso já saem na ordem certa para formar um livreto A5.",
+    passos: ["Teste primeiro com o PDF de teste de 8 páginas numeradas.", "Confira se a impressora vira a folha pela borda curta ou pela longa.", "Use para imprimir apostilas, folhetos de cordel e roteiros de aula."]
+  }
+};
+
 /* ============ daqui para baixo não precisa mexer ============ */
 const grade = document.getElementById("grade");
 const filtrosEl = document.getElementById("filtros");
@@ -424,15 +580,20 @@ function mostra() {
     return;
   }
 
-  grade.innerHTML = lista.map(a => `
-    <a class="cartao" href="apps/${encodeURIComponent(a.pasta)}/" style="--cor:${CORES[a.area] || "var(--destaque)"}">
+  grade.innerHTML = lista.map(a => {
+    const tem = !!DETALHES[a.pasta];
+    return `<div class="caixa-cartao${tem ? " com-detalhe" : ""}" style="--cor:${CORES[a.area] || "var(--destaque)"}">
+    <a class="cartao" href="apps/${encodeURIComponent(a.pasta)}/">
       <div class="icone" aria-hidden="true">${a.icone || "✦"}</div>
       <div class="texto-cartao">
         <div class="area">${esc(a.area)}</div>
         <h2>${esc(a.titulo)}${a.novo ? '<span class="novo">Novo</span>' : ""}</h2>
         <p>${esc(a.descricao)}</p>
       </div>
-    </a>`).join("");
+    </a>
+    ${tem ? `<button type="button" class="ver-mais" data-detalhe="${esc(a.pasta)}" aria-haspopup="dialog"><b>＋</b> Como funciona</button>` : ""}
+  </div>`;
+  }).join("");
 }
 
 /* Faixa corrida: uma frase inspiradora, depois o intuito do site, e assim por diante.
@@ -516,6 +677,64 @@ document.querySelectorAll(".copiar").forEach(b => b.onclick = async () => {
   b.textContent = "Copiado ✓"; b.classList.add("feito");
   setTimeout(() => { b.textContent = original; b.classList.remove("feito"); }, 2000);
 });
+
+/* ---------- Como funciona: janela com prints e explicação ---------- */
+(() => {
+  const el = id => document.getElementById(id);
+  const dlg = el("detalhe");
+  let app = null, det = null, atual = 0, origem = null;
+  const src = (pasta, i) => `prints/${encodeURIComponent(pasta)}-${i + 1}.webp`;
+  function mostraPrint(i) {
+    const n = det.prints.length;
+    atual = (i + n) % n;
+    el("d-img").src = src(app.pasta, atual);
+    el("d-img").alt = `${app.titulo}: ${det.prints[atual]}`;
+    el("d-legenda").innerHTML = `<b>${atual + 1} de ${n}</b>${esc(det.prints[atual])}`;
+    el("d-minis").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", String(j === atual)));
+    el("d-ant").hidden = el("d-prox").hidden = n < 2;
+  }
+  function abre(pasta, botao) {
+    app = APPS.find(a => a.pasta === pasta); det = DETALHES[pasta];
+    if (!app || !det) return;
+    origem = botao;
+    dlg.style.setProperty("--cor", CORES[app.area] || "var(--destaque)");
+    el("d-icone").textContent = app.icone || "✦";
+    el("d-area").textContent = app.area;
+    el("d-titulo").textContent = app.titulo;
+    el("d-texto").textContent = det.texto;
+    el("d-passos").innerHTML = det.passos.map(p => `<li>${esc(p)}</li>`).join("");
+    el("d-abrir").href = `apps/${encodeURIComponent(pasta)}/`;
+    el("d-minis").innerHTML = det.prints.map((leg, i) =>
+      `<button type="button" data-i="${i}" aria-label="Print ${i + 1}: ${esc(leg)}"><img src="${src(pasta, i)}" alt="" loading="lazy"></button>`).join("");
+    mostraPrint(0);
+    dlg.showModal();
+    dlg.scrollTop = 0;
+    el("d-fechar").focus();
+  }
+  el("grade").addEventListener("click", e => {
+    const b = e.target.closest("[data-detalhe]");
+    if (b) { e.preventDefault(); abre(b.dataset.detalhe, b); }
+  });
+  el("d-minis").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) mostraPrint(+b.dataset.i); });
+  el("d-ant").onclick = () => mostraPrint(atual - 1);
+  el("d-prox").onclick = () => mostraPrint(atual + 1);
+  el("d-img").onclick = () => mostraPrint(atual + 1);
+  el("d-fechar").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") mostraPrint(atual + 1);
+    if (e.key === "ArrowLeft") mostraPrint(atual - 1);
+  });
+  dlg.addEventListener("close", () => { if (origem && document.contains(origem)) origem.focus(); });
+  /* deslizar o dedo no print troca a imagem no celular */
+  let x0 = null;
+  el("d-img").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  el("d-img").addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) mostraPrint(atual + (dx < 0 ? 1 : -1));
+  });
+})();
 </script>
 </body>
 </html>
